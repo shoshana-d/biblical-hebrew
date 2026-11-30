@@ -14,22 +14,30 @@ document.addEventListener('DOMContentLoaded', function() {
    
    var i;
   
-  // single row of verb tables
+  // single person row(s) of verb tables
   //---------------------------
 	
- // single row of generic verb table 
-   var onloadVerbRow = document.getElementsByClassName("onload-generic-verb-reference-single-row");
-   for (i = 0; i < onloadVerbRow.length; i++) {
-	  var thisDiv = onloadVerbRow[i];
-      crGenericVerbReferenceSingleRow(thisDiv);
+ // single person row of generic verb table 
+ // use "onload-verb-reference-single-row" with generic as the specified (first) verb name
+ //  var onloadVerbRow = document.getElementsByClassName("onload-generic-verb-reference-single-row");
+ //  for (i = 0; i < onloadVerbRow.length; i++) {
+//	  var thisDiv = onloadVerbRow[i];
+ //     crGenericVerbReferenceSinglePersonRow(thisDiv);
+ //   }
+	
+ // span with info for single person of generic verb table (used in heading)
+   var onloadVerbSpan = document.getElementsByClassName("onload-generic-verb-reference-single-span");
+   for (i = 0; i < onloadVerbSpan.length; i++) {
+	  var thisSpan = onloadVerbSpan[i];
+      crGenericVerbReferenceHeadingSpan(thisSpan);
     }
  
 	
- // single row of verb table 
+ // single person row(s) of verb table for specified verbs
    var onloadVerbRow = document.getElementsByClassName("onload-verb-reference-single-row");
    for (i = 0; i < onloadVerbRow.length; i++) {
 	  var thisDiv = onloadVerbRow[i];
-      crVerbReferenceSingleRow(thisDiv);
+      crVerbReferenceSinglePersonRow(thisDiv);
     }
  
  
@@ -146,7 +154,8 @@ function crVerbTableHeaderRow(imperative=false, rootSeparateColumns=false){
 
 
 function crGenericVerbReferenceTableRow(thisRowHeader,mfSymbol, thisRowSpecs, lastRow=false){
-//test("in crGenericVerbReferenceTableRow(thisRowHeader,thisRowSpecs)" + thisRowSpecs );	   
+	// has 5 cols for each verb 
+	// prefix,root1,root2,root3,suffix
    var i;
    var group;
  
@@ -215,7 +224,90 @@ function crGenericVerbReferenceTableRow(thisRowHeader,mfSymbol, thisRowSpecs, la
 
       }  
 
-   }
+   } // for group
+   return thisRow;
+}
+
+function crGenericVerbReferenceTableRow2ColVerb(thisRowHeader,mfSymbol, thisRowSpecs, lastRow=false){
+	// has 2 cols for each verb (same as non-generic verb table)
+	// prefix, rest of verb
+	// currently not used
+   var i;
+   var group;
+ 
+   var thisRow = document.createElement("tr");
+   thisRow.classList.add("reference-table-border-top");
+   if ( lastRow  ) {thisRow.classList.add("reference-table-border-bottom");}
+   
+   // row heading column
+   //-------------------
+   
+   //var thisCol = document.createElement("td");
+  // thisRow.appendChild(thisCol);
+
+   thisRow.appendChild(crRowHeadingCol(thisRowHeader, mfSymbol));
+	
+   // verb columns
+   //-------------
+    
+   var nGroups = thisRowSpecs.length;	
+   
+   for (group = 0; group < nGroups; group++){
+      var thisGroup = thisRowSpecs[group];
+	  
+	  if ( thisGroup == "noVerbPart" ){ 
+	     for (i = 0; i < 2; i++) {
+            var thisCol = document.createElement("td");
+            thisCol.classList.add("verb-reference-table-no-verb-part");
+            thisRow.appendChild(thisCol);
+	     }
+		 
+	  } else {
+		  // suffix and verb root symbols
+		  //-----------------------------
+         var thisCol = document.createElement("td");
+         thisCol.classList.add("verb-reference-table-root-suffix");
+
+	     var colSpan = document.createElement("span");
+	     colSpan.classList.add("hebrew-inline-nowrap");
+		 
+		 // suffix
+         if ( thisGroup[0].length > 0) {
+	        var verbSpan = document.createElement("span");
+	        verbSpan.classList.add("hebrew25");
+	        verbSpan.textContent = thisGroup[0];
+	        colSpan.appendChild(verbSpan);
+		 } 
+
+	    // verb root symbols
+	     for (i = 1; i < 4; i++) {
+ 		    var verbSpan = document.createElement("span");
+	        verbSpan.classList.add("generic-consonant-image" + thisGroup[i]);
+		    verbSpan.style.marginBottom = "3px";
+	        colSpan.appendChild(verbSpan);
+		 }	
+	        
+		 thisCol.appendChild(colSpan);
+         thisRow.appendChild(thisCol);
+		 
+
+	     // prefix
+		 //-------
+	     var thisCol = document.createElement("td");
+         thisCol.classList.add("verb-reference-table-prefix");
+			 
+         if ( thisGroup[4].length > 0) {
+	        var verbSpan = document.createElement("span");
+	        verbSpan.classList.add("hebrew25");
+	        verbSpan.textContent = thisGroup[4];
+	        thisCol.appendChild(verbSpan);
+		 } 
+		 
+         thisRow.appendChild(thisCol);
+
+      }  
+
+   } // for group
    return thisRow;
 }
 
@@ -247,58 +339,116 @@ function crGenericVerbReferenceTableColgroup(nGroups){
 	return colGroup;
 }
 	
-function crGenericVerbReferenceSingleRow(thisDiv){
-//test("hello from crGenericVerbReferenceSingleRow");
-	
-    var data = thisDiv.firstElementChild.firstElementChild.innerHTML.split(globalDivider1);
-	var header = false;
-	if (data[0].trim() == "header") {var header = true;}
-	var person = data[1].trim();
-	
-    var thisTable = document.createElement("table");
-    thisTable.classList.add("generic-verb-reference-table");
-	
-	var nGroups = 4;
-	var imperative = false;
-	if (person == "you") {imperative = true;}
-	if (imperative) {nGroups = 5;}
- 		
-    thisTable.appendChild(crGenericVerbReferenceTableColgroup(nGroups));
-	
-    if (header) {		
-	   thisTable.appendChild(crVerbTableHeaderRow(imperative,true));
-	}
-	
+function getGenericSinglePersonSpecs(person){
+	var thisRowSpecs = "";	
 	if (person == "I"){
-	   var thisRowSpecs = [[tav+dagesh+chirik+yod,"","","",""],
-	                    [tav+dagesh+chirik+yod,"","","",vav],
-	                    ["","","","",alef],
-	                    ["","","","",vav+kamatz+alef]
-						];
-       thisTable.appendChild(crGenericVerbReferenceTableRow("I","",thisRowSpecs));
+	   thisRowSpecs = generic_I;
+    } else if (person == "youMs"){
+	   thisRowSpecs = [generic_youMs[0],
+	                   generic_youMs[1],
+					   generic_youMs[2],
+					   generic_imperative[0],
+					   generic_youMs[3]];
+    } else if (person == "youFs"){
+	   thisRowSpecs = [generic_youFs[0],
+	                   generic_youFs[1],
+					   generic_youFs[2],
+					   generic_imperative[1],
+					   generic_youFs[3]];
     } else if (person == "he"){
-	   var thisRowSpecs = [["","","","",""],
-	                    ["","","","",vav],
-	                    ["","","","",yod],
-	                    ["","","","",vav+patach+yod]
-						];
-       thisTable.appendChild(crGenericVerbReferenceTableRow("he","",thisRowSpecs));
-		
-    } else if (person == "theyf"){
-	   var thisRowSpecs = [["noVerbPart"],
-	                    ["noVerbPart"],
-	                    [nun+kamatz+heh,"","","",tav+dagesh],
-	                    [nun+kamatz+heh,"","","",vav+patach+tav+dagesh]
-						];
-       thisTable.appendChild(crGenericVerbReferenceTableRow("they",femaleSymbol+femaleSymbol,thisRowSpecs));
-		
-	}	
+	   thisRowSpecs = generic_he;
+    } else if (person == "she"){
+	   thisRowSpecs = generic_she;
+    } else if (person == "we"){
+	   thisRowSpecs = generic_we;
+    } else if (person == "youMp"){
+	   thisRowSpecs = [generic_youMp[0],
+	                   generic_youMp[1],
+					   generic_youMp[2],
+					   generic_imperative[2],
+					   generic_youMp[3]];
+    } else if (person == "youFp"){
+	   thisRowSpecs = [generic_youFp[0],
+	                   generic_youFp[1],
+					   generic_youFp[2],
+					   generic_imperative[3],
+					   generic_youFp[3]];
+    } else if (person == "they"){
+	   thisRowSpecs = generic_they;
+    } else if (person == "theyFp"){
+	   thisRowSpecs = generic_theyFp;
+	}
+ 
+    return thisRowSpecs;
 
-  // insert row in document	
-	thisDiv.appendChild(thisTable);
+}	
+
+function crGenericVerbReferenceHeadingSpan(thisSpan){
+	// creates the generic template for a single person, to be included in a para or h3 etc
+	// person specified in next (hidden) span after thisSpan
+	var i;
+	var group;
 	
+    var person = thisSpan.nextElementSibling.innerHTML.trim();
+//console.log("hello from crGenericVerbReferenceHeadingSpan,person=",person);	
+	var spanSpecs = getGenericSinglePersonSpecs(person);
+
+	var headingSpan = document.createElement("span");
+	headingSpan.classList.add("hebrew-inline-nowrap");
+	
+	if (spanSpecs.length > 0){
+	   var nGroups = spanSpecs.length;	
+   
+       for (group = 0; group < nGroups; group++){
+          var thisGroup = spanSpecs[group];
+//console.log("hello from crGenericVerbReferenceHeadingSpan,thisGroup=",thisGroup);	
+		  
+	      if ( !(thisGroup == "noVerbPart") ){ 
+		  
+		     var spaceSpan = document.createElement("span");
+		     spaceSpan.textContent = mspace;
+		     headingSpan.appendChild(spaceSpan);
+//console.log("hello from crGenericVerbReferenceHeadingSpan,mspace");	
+		  
+
+		     // suffix
+             if ( thisGroup[0].length > 0) {
+//console.log("hello from crGenericVerbReferenceHeadingSpan,prefix");	
+	           var verbSpan = document.createElement("span");
+	           verbSpan.classList.add("hebrew25");
+	           verbSpan.textContent = thisGroup[0];
+	           headingSpan.appendChild(verbSpan);
+			 } 
+			 
+			 // verb root symbols
+	         for (i = 1; i < 4; i++) {
+ 		       var verbSpan = document.createElement("span");
+	           verbSpan.classList.add("generic-consonant-image" + thisGroup[i]);
+			   verbSpan.style.marginBottom = "3px";
+	           headingSpan.appendChild(verbSpan);
+		     }	
+
+		     // prefix
+             if ( thisGroup[4].length > 0) {
+//console.log("hello from crGenericVerbReferenceHeadingSpan,suffix");	
+	           var verbSpan = document.createElement("span");
+	           verbSpan.classList.add("hebrew25");
+	           verbSpan.textContent = thisGroup[4];
+	           headingSpan.appendChild(verbSpan);
+			 } 
+
+			 
+         } // no verb part
+
+ 		 
+	  }	// for loop for each group
+	  
+	  thisSpan.appendChild(headingSpan);
+		
+	}	// spanspecs.length >0
+
 }
-	
+
 function crGenericVerbReferenceTablePersons1and3(thisDiv){
     var i;
     var thisTable = document.createElement("table");
@@ -433,7 +583,7 @@ function crGenericVerbReferenceTableMain(thisDiv){
     thisTable.appendChild(crVerbTableHeaderRow(false,true));
    
    // "Singular" header row
-    thisTable.appendChild(crReferenceTableSectionHeaderRow("Singular",20));
+    thisTable.appendChild(crReferenceTableSectionHeaderRow("Singular",21));
 
    // singular rows
    //--------------
@@ -471,7 +621,7 @@ function crGenericVerbReferenceTableMain(thisDiv){
 	
   // plural rows
   //------------
-    thisTable.appendChild(crReferenceTableSectionHeaderRow("Plural",20));
+    thisTable.appendChild(crReferenceTableSectionHeaderRow("Plural",21));
 
 	var thisRowSpecs = [[nun+vav+dagesh,"","","",""],
 	                    [nun+vav+dagesh,"","","",vav],
@@ -500,7 +650,7 @@ function crGenericVerbReferenceTableMain(thisDiv){
 
   // females only rows
   //------------------
-    thisTable.appendChild(crReferenceTableSectionHeaderRow("Females only",20));
+    thisTable.appendChild(crReferenceTableSectionHeaderRow("Females only",21));
 	
 	var thisRowSpecs = [[tav+dagesh+segol+finalNun,"","","",""],
 	                    [tav+dagesh+segol+finalNun,"","","",vav],
@@ -786,29 +936,31 @@ function crVerbReferenceTables(thisDiv){
 
 }
 
-function crVerbReferenceSingleRow(thisDiv){
+function crVerbReferenceSinglePersonRow(thisDiv){
     // <div class="onload-verb-reference-single-row">
-    // <div class="hidden"> 
-	//  <p> verb person | verb name [| verb name ]</p>
-	//  <p> "no-header"   "root-translation"/"person-translation" </p>
-	// </div></div>
+	//  <p class="hidden"> verb person | verb name [| verb name ]</p>
+	//   specify generic as the first verb name if want this as first row of table
+    //  optional
+	//  <p class="hidden"> "no-header"   "root-translation" </p>
+	// default is header and person-translation (I, you etc)
+	// root translation is "to speak" etc
+	// </div>
 	
 	// possible verb persons:
 	// I youMs youFs he she we youMp they youFp theyFp
 
     var v;	
 
-    var dataDiv = thisDiv.firstElementChild;
-	var tableData1 = dataDiv.children[0].innerHTML.split(globalDivider1);
-	if (dataDiv.children.length > 1){
-	   var tableData2 = dataDiv.children[1].innerHTML;
+   // var dataDiv = thisDiv.firstElementChild;
+	var tableData1 = thisDiv.children[0].innerHTML.split(globalDivider1);
+	if (thisDiv.children.length > 1){
+	   var tableData2 = thisDiv.children[1].innerHTML;
        var headerRow = !tableData2.includes("no-header");
-	   var personTranslationCol1 = tableData2.includes("person-translation");
-	   var rootCol1 = tableData2.includes("root");
+	   var rootTranslationCol1 = tableData2.includes("root-translation");
     }
 	else {
        var headerRow = true;
-	   var personTranslationCol1 = false;
+	   var rootTranslationCol1 = false;
 	}	
 	var verbPerson = tableData1[0].trim();
 	var verbNames = tableData1.slice(1);
@@ -831,75 +983,117 @@ function crVerbReferenceSingleRow(thisDiv){
 	   tableInclInfrequent.appendChild(crVerbTableHeaderRow(imperative));
 	   tableExclInfrequent.appendChild(crVerbTableHeaderRow(imperative));
 	}
-
 	
     var anyInfrequent = false;
 	
 	for (v=0; v < verbNames.length; v++){
-       var thisVerbName = verbNames[v].trim();
-       var verbRoot = getVerbData(thisVerbName, "root");
+      var thisVerbName = verbNames[v].trim();
+	     
+	  if (thisVerbName == "generic"){
+		 var thisRowSpecs = getGenericSinglePersonSpecs(verbPerson);
+	
+         if (thisRowSpecs.length > 0){	
+	
+	       var thisMFSymbol = "";
+	       var thisTranslation = "??";
+	       if (verbPerson == "I"){
+             var thisTranslation = "I";
+           } else if (verbPerson == "youMs"){
+             var thisTranslation = "you";
+	         thisMFSymbol = maleSymbol;
+           } else if (verbPerson == "youFs"){
+             var thisTranslation = "you";
+	         thisMFSymbol = femaleSymbol;
+           } else if (verbPerson == "he"){
+             var thisTranslation = "he";
+           } else if (verbPerson == "she"){
+             var thisTranslation = "she";
+           } else if (verbPerson == "we"){
+             var thisTranslation = "we";
+           } else if (verbPerson == "youMp"){
+             var thisTranslation = "you";
+	         thisMFSymbol = maleSymbol+maleSymbol;
+           } else if (verbPerson == "youFp"){
+             var thisTranslation = "you";
+	         thisMFSymbol = femaleSymbol+femaleSymbol;
+           } else if (verbPerson == "they"){
+             var thisTranslation = "they";
+           } else if (verbPerson == "theyFp"){
+             var thisTranslation = "they";
+ 	         thisMFSymbol = femaleSymbol+femaleSymbol;
+	       }
+		   
+           tableInclInfrequent.appendChild(crGenericVerbReferenceTableRow2ColVerb(thisTranslation,thisMFSymbol,thisRowSpecs));
+           tableExclInfrequent.appendChild(crGenericVerbReferenceTableRow2ColVerb(thisTranslation,thisMFSymbol,thisRowSpecs));
+	
+         }   
+		  
+	  } else {
+		  
+         var verbRoot = getVerbData(thisVerbName, "root");
 //console.log("hello from crVerbReferenceSingleRow, v=",v);	   
 //console.log("hello from crVerbReferenceSingleRow, thisVerbName=",thisVerbName);	   
 //console.log("hello from crVerbReferenceSingleRow, verbPerson=",verbPerson);	   
-	   var tempInclInfrequent = crVerbArrayOfArrays(thisVerbName, verbPerson, false);
-	   var tempExclInfrequent = crVerbArrayOfArrays(thisVerbName, verbPerson, true);
-       var tempAudio = getAndAssembleVerbAudio(thisVerbName,verbPerson);
+	     var tempInclInfrequent = crVerbArrayOfArrays(thisVerbName, verbPerson, false);
+	     var tempExclInfrequent = crVerbArrayOfArrays(thisVerbName, verbPerson, true);
+         var tempAudio = getAndAssembleVerbAudio(thisVerbName,verbPerson);
 //console.log("hello from crVerbReferenceSingleRow, tempAudio=",tempAudio);	   
 
-       if (!imperative){
-		  if (checkForInfrequent(thisVerbName, [verbPerson])) {anyInfrequent = true;} 
-	      var thisVerbInclInfrequent = tempInclInfrequent;
-	      var thisVerbExclInfrequent = tempExclInfrequent;
-		  var thisAudio = tempAudio;
-	   }
-       else {
-		  if (checkForInfrequent(thisVerbName, [verbPerson, "imperative"])) {anyInfrequent = true;} 
-          var imperativeInclInfrequent = crVerbArrayOfArrays(thisVerbName, "imperative", false);
-          var imperativeExclInfrequent = crVerbArrayOfArrays(thisVerbName, "imperative", true);
+         if (!imperative){
+		    if (checkForInfrequent(thisVerbName, [verbPerson])) {anyInfrequent = true;} 
+	        var thisVerbInclInfrequent = tempInclInfrequent;
+	        var thisVerbExclInfrequent = tempExclInfrequent;
+		    var thisAudio = tempAudio;
+	     }
+         else {
+		    if (checkForInfrequent(thisVerbName, [verbPerson, "imperative"])) {anyInfrequent = true;} 
+            var imperativeInclInfrequent = crVerbArrayOfArrays(thisVerbName, "imperative", false);
+            var imperativeExclInfrequent = crVerbArrayOfArrays(thisVerbName, "imperative", true);
 
-          if (verbPerson == "youMs") {var imperativeIndex = 0;} 
-		  else if (verbPerson == "youFs") {var imperativeIndex = 1;} 
-		  else if (verbPerson == "youMp") {var imperativeIndex = 2;} 
-		  else if (verbPerson == "youFp") {var imperativeIndex = 3;} 
+            if (verbPerson == "youMs") {var imperativeIndex = 0;} 
+		    else if (verbPerson == "youMp") {var imperativeIndex = 1;} 
+		    else if (verbPerson == "youFs") {var imperativeIndex = 2;} 
+		    else if (verbPerson == "youFp") {var imperativeIndex = 3;} 
 		  
-	      var thisVerbInclInfrequent = [tempInclInfrequent[0],tempInclInfrequent[1],tempInclInfrequent[2],imperativeInclInfrequent[imperativeIndex],tempInclInfrequent[3]];
-	      var thisVerbExclInfrequent = [tempExclInfrequent[0],tempExclInfrequent[1],tempExclInfrequent[2],imperativeExclInfrequent[imperativeIndex],tempExclInfrequent[3]];
+	        var thisVerbInclInfrequent = [tempInclInfrequent[0],tempInclInfrequent[1],tempInclInfrequent[2],imperativeInclInfrequent[imperativeIndex],tempInclInfrequent[3]];
+	        var thisVerbExclInfrequent = [tempExclInfrequent[0],tempExclInfrequent[1],tempExclInfrequent[2],imperativeExclInfrequent[imperativeIndex],tempExclInfrequent[3]];
 
-	      var imperativeAudio = getAndAssembleVerbAudio(thisVerbName,"imperative");
-		  var thisAudio = [tempAudio[0],tempAudio[1],tempAudio[2],imperativeAudio[imperativeIndex],tempAudio[3]];
-	   }		   
+	        var imperativeAudio = getAndAssembleVerbAudio(thisVerbName,"imperative");
+		    var thisAudio = [tempAudio[0],tempAudio[1],tempAudio[2],imperativeAudio[imperativeIndex],tempAudio[3]];
+	     }		   
  
-       var mfSymbol = "";
-	   var verbRootJS = convertHTMLToJavascript(verbRoot.replaceAll(":","+"));
-       if (personTranslationCol1){
-	       var col1 = getVerbPersonTranslation(thisVerbName, verbPerson);
-		   if (rootCol1) {col1 = "hebrew " + verbRootJS + ": " + col1}
+         var mfSymbol = "";
+	     var verbRootJS = convertHTMLToJavascript(verbRoot.replaceAll(":","+"));
+	     var col1 = "hebrew " + verbRootJS + ": ";
+         if (!rootTranslationCol1){
+		   col1 = col1  + getVerbPersonTranslation(thisVerbName, verbPerson);
 	       var mfSymbol = getMaleFemaleSymbolForVerbPerson(verbPerson);
-       }
-       else {
-		   var verbRootTranslation = getVerbPersonTranslation(thisVerbName, "root");
-           var col1 = "hebrew " + verbRootJS + ": " + verbRootTranslation;
-       }		   
-       tableInclInfrequent = addVerbReferenceTableRow(tableInclInfrequent, verbRoot, col1, mfSymbol, thisVerbInclInfrequent, false,thisAudio);
-       tableExclInfrequent = addVerbReferenceTableRow(tableExclInfrequent, verbRoot, col1, mfSymbol, thisVerbExclInfrequent, false,thisAudio);
+         }
+         else {
+		   col1 = col1  + getVerbPersonTranslation(thisVerbName, "root");
+         }		   
+        tableInclInfrequent = addVerbReferenceTableRow(tableInclInfrequent, verbRoot, col1, mfSymbol, thisVerbInclInfrequent, false,thisAudio);
+        tableExclInfrequent = addVerbReferenceTableRow(tableExclInfrequent, verbRoot, col1, mfSymbol, thisVerbExclInfrequent, false,thisAudio);
 	
-	}
+	  } // not generic
+	  
+	}  // for verb names
      
     if (!anyInfrequent){
       // only one table		
-       thisDiv.appendChild(tableInclInfrequent);		
+        thisDiv.appendChild(tableInclInfrequent);		
     }
 	else{
 	  // need 2 tables
       // create button to toggle between complete view and view excluding infrequently occurring forms
-       thisDiv.appendChild(crToggleInfrequentButton());
+        thisDiv.appendChild(crToggleInfrequentButton());
 	   
-	   tableExclInfrequent.classList.add("js-table");  // used with button
-       thisDiv.appendChild(tableExclInfrequent);
+	    tableExclInfrequent.classList.add("js-table");  // used with button
+        thisDiv.appendChild(tableExclInfrequent);
 	   
-	   tableInclInfrequent.classList.add("js-table");  // used with button
-	   tableInclInfrequent.classList.add("hidden");  
-       thisDiv.appendChild(tableInclInfrequent);
+	    tableInclInfrequent.classList.add("js-table");  // used with button
+	    tableInclInfrequent.classList.add("hidden");  
+        thisDiv.appendChild(tableInclInfrequent);
 	 
 	}
 	
@@ -969,10 +1163,15 @@ function crVerbReferenceTableColgroup(nGroups){
 	return colGroup;
 }		
 
+
 	
 function addVerbReferenceTableRow(thisTable, verbRootHTML,  rowTranslation, mfSymbol, verbPartsHTML,lastRow, audio=[]){
   // NB if any audio, assumes length of verbPartsHTML and audioHTML the same 
   // verbPartsHTML is array of arrays, audio is array of arrays
+  
+  // there will be several rows if there alternative versions of the verb for this person, 
+  //  so need to include thisTable and add rows within the subroutine rather than returning
+  //  a single row to the calling subroutine
    var i;
    var row;
    var group;
@@ -1579,8 +1778,8 @@ function getVerbData(verbName, verbPart) {
 function crVerbArrayOfArrays(verbName, verbPart, hideInfrequent=false){
    var i;
    var j;
-//console.log("hello from crVerbArrayOfArrays, verbName=",verbName );
-//console.log("hello from crVerbArrayOfArrays, verbPart=",verbPart );
+console.log("hello from crVerbArrayOfArrays, verbName=",verbName );
+console.log("hello from crVerbArrayOfArrays, verbPart=",verbPart );
   
    var thisArray = [];
 

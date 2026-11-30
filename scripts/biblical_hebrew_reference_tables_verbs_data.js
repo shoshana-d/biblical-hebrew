@@ -1,4 +1,68 @@
 
+const generic_I = [[tav+dagesh+chirik+yod,"","","",""],
+	                    [tav+dagesh+chirik+yod,"","","",vav],
+	                    ["","","","",alef],
+	                    ["","","","",vav+kamatz+alef]
+						];
+const generic_youMs = [[tav+dagesh+kamatz,"","","",""],
+	                    [tav+dagesh+kamatz,"","","",vav],
+	                    ["","","","",tav+dagesh],
+	                    ["","","","",vav+patach+tav+dagesh]
+						];
+const generic_youFs = [[tav+dagesh+schwah,"","","",""],
+	                    [tav+dagesh+schwah,"","","",vav],
+	                    [yod,"-chirik","","",tav+dagesh],
+	                    [yod,"-chirik","","",vav+patach+tav+dagesh]
+						];
+						
+const generic_he = [["","","","",""],
+	                    ["","","","",vav],
+	                    ["","","","",yod],
+	                    ["","","","",vav+patach+yod]
+						];
+const generic_she = [[heh,"-kamatz","","",""],
+	                    [heh,"-kamatz","","",vav],
+	                    ["","","","",tav+dagesh],
+	                    ["","","","",vav+patach+tav+dagesh]
+						];
+const generic_we = [[nun+vav+dagesh,"","","",""],
+	                    [nun+vav+dagesh,"","","",vav],
+	                    ["","","","",nun],
+	                    ["","","","",vav+patach+nun]
+						];
+const generic_youMp = [[tav+dagesh+segol+finalMem,"","","",""],
+	                    [tav+dagesh+segol+finalMem,"","","",vav],
+	                    [vav+dagesh,"","","",tav+dagesh],
+	                    [vav+dagesh,"","","",vav+patach+tav+dagesh]
+						];
+const generic_youFp = [[tav+dagesh+segol+finalNun,"","","",""],
+	                    [tav+dagesh+segol+finalNun,"","","",vav],
+	                    [nun+kamatz+heh,"","","",tav+dagesh],
+	                    [nun+kamatz+heh,"","","",vav+patach+tav+dagesh]
+						];						
+const generic_they = [[vav+dagesh,"","","",""],
+	                    [vav+dagesh,"","","",vav],
+	                    [vav+dagesh,"","","",yod],
+	                    [vav+dagesh,"","","",vav+patach+yod]
+						];
+const generic_theyMp = 	[["noVerbPart"],
+	                    ["noVerbPart"],
+	                    [vav+dagesh,"","","",yod],
+	                    [vav+dagesh,"","","",vav+patach+yod]
+     				   ];					
+const generic_theyFp = 	[["noVerbPart"],
+	                    ["noVerbPart"],
+	                    [nun+kamatz+heh,"","","",tav+dagesh],
+	                    [nun+kamatz+heh,"","","",vav+patach+tav+dagesh]
+						];
+const generic_imperative = [["","","","",""],
+                            [yod,"-chirik","","",""],
+							[vav+dagesh,"","","",""],
+							[nun+kamatz+heh,"","","",""]
+                           ];							
+const generic_infinitiveConstruct = [["","","","",lamed]];						   
+
+
 const amar_root = "alef:mem:resh";
 
 const amar_translation_root = "to say";
@@ -103,7 +167,7 @@ const diber_translation_infinitiveConstruct  = "Saying" ;
 
 const diber_audioDir = "verbs/v09_diber" ;
 
-const diber_imperative  = "  :  : root1 dalet+dagesh+patach : root2 bet+dagesh+tsere : root3 resh :  |   :  : root1 dalet+dagesh+patach : root2 bet+dagesh+schwah : root3 resh : vav+dagesh |  infrequent :  : root1 dalet+dagesh+patach : root2 bet+dagesh+schwah : root3 resh+chirik : yod+XX | noVerbPerson" ;
+const diber_imperative  = "  :  : root1 dalet+dagesh+patach : root2 bet+dagesh+tsere : root3 resh :  |   :  : root1 dalet+dagesh+patach : root2 bet+dagesh+schwah : root3 resh : vav+dagesh |  infrequent :  : root1 dalet+dagesh+patach : root2 bet+dagesh+schwah : root3 resh+chirik : yod | noVerbPerson" ;
 const diber_participle  = "  : mem+schwah : root1 dalet+patach : root2 bet+dagesh+tsere : root3 resh :  *  :  : root1 dalet+dagesh+cholam  : root2 bet+tsere : root3 resh :  * infrequent : mem+schwah : root1 dalet+shureq : root2 bet+dagesh+kamatz : root3 resh :  |  infrequent :  : root1 dalet+dagesh+cholam  : root2 bet+schwah : root3  : yod * infrequent :  : root1 dalet+dagesh+cholam  : root2 bet+schwah : root3 resh+chirik : yod+finalMem |  infrequent : mem+schwah : root1 dalet+patach : root2 bet+dagesh+segol : root3 resh+segol : tav |  infrequent :  : root1 dalet+dagesh+cholam  : root2 bet+schwah : root3 resh+cholam  : tav" ;
 const diber_infinitiveConstruct  = "  : lamed+schwah : root1 dalet+patach : root2 bet+dagesh+tsere : root3 resh :  *  :  : root1 dalet+dagesh+patach : root2 bet+dagesh+tsere : root3 resh : " ;
 const diber_infinitiveAbsolute  = "noVerbPerson" ;
@@ -204,7 +268,7 @@ const bo_audio_infinitiveAbsolute  = "noVerbPerson" ;
 const bo_I  = "  :  : root1 bet+dagesh+kamatz : root2  : root3 alef : tav+chirik+yod *  : heh+tsere : root1 bet+tsere : root2  : root3 alef : tav+chirik+yod |   : vav+schwah+heh+tsere : root1 bet+tsere : root2  : root3 alef : tav+chirik+yod * infrequent : vav+dagesh : root1 bet+kamatz : root2  : root3 alef : tav+chirik+yod |   : alef+kamatz : root1 bet : root2 vav+cholamVav : root3 alef :  * infrequent : alef+kamatz : root1 bet+cholam  : root2  : root3 alef :  *  : alef+kamatz : root1 bet+chirik : root2 yod : root3 alef :  |  infrequent : vav+kamatz+alef+kamatz : root1 bet+chirik : root2 yod : root3 alef :  * infrequent : vav+kamatz+alef+kamatz : root1 bet+chirik : root2  : root3 alef :  * infrequent : vav+kamatz+alef+kamatz : root1 bet+cholam  : root2  : root3 alef : " ;
 const bo_youMs  = "  : heh+tsere : root1 bet+tsere : root2  : root3 alef : tav+kamatz * infrequent : heh+tsere : root1 bet+tsere : root2 yod : root3 alef : tav+kamatz |   : vav+schwah+heh+tsere : root1 bet+tsere : root2  : root3 alef : tav+kamatz *  : vav+dagesh : root1 bet+kamatz : root2  : root3 alef : tav+kamatz |   : tav+dagesh+kamatz : root1 bet : root2 vav+cholamVav : root3 alef :  *  : tav+dagesh+kamatz : root1 bet+cholam  : root2  : root3 alef :  *  : tav+dagesh+kamatz : root1 bet+chirik : root2 yod : root3 alef :  | noVerbPerson" ;
 const bo_youFs  = " infrequent :  : root1 bet+dagesh+kamatz : root2  : root3 alef : tav |  infrequent : vav+dagesh : root1 bet+kamatz : root2  : root3 alef : tav |  infrequent : tav+dagesh+kamatz : root1 bet : root2 vav+cholamVav : root3 alef+chirik : yod |  infrequent : vav+patach+tav+dagesh+kamatz : root1 bet : root2 vav+cholamVav : root3 alef : " ;
-const bo_he  = "  :  : root1 bet+dagesh+kamatz : root2  : root3 alef :  *  : heh+tsere : root1 bet+chirik : root2 yod : root3 alef :  * infrequent : heh+vav+dagesh : root1 bet+kamatz : root2  : root3 alef :  |   : vav+schwah+heh+tsere : root1 bet+chirik : root2 yod : root3 alef :  *  : vav+dagesh : root1 bet+kamatz : root2  : root3 alef :  *  : vav+schwah+heh+vav+dagesh : root1 bet+kamatz : root2  : root3 alef :  |   : yod+kamatz : root1 bet+cholam  : root2  : root3 alef :  *  : yod+kamatz : root1 bet : root2 vav+cholamVav : root3 alef :  *  : yod+kamatz : root1 bet+chirik : root2  : root3 alef :  * infrequent : yod+vav+dagesh : root1 bet+kamatz : root2  : root3 alef :  |   : vav+patach+yod+dagesh+kamatz : root1 bet+cholam  : root2  : root3 alef :  *  : vav+patach+yod+dagesh+kamatz : root1 bet : root2 vav+cholamVav : root3 alef :  *  : vav+patach+yod+dagesh+kamatz : root1 bet+tsere : root2  : root3 alef : " ;
+const bo_he  = "  :  : root1 bet+dagesh+kamatz : root2  : root3 alef :  *  : heh+tsere : root1 bet+chirik : root2 yod : root3 alef :  * infrequent : heh+vav+dagesh : root1 bet+kamatz : root2  : root3 alef :  |   : vav+schwah+heh+tsere : root1 bet+chirik : root2 yod : root3 alef :  *  : vav+dagesh : root1 bet+kamatz : root2  : root3 alef :  *  : vav+schwah+heh+vav+dagesh : root1 bet+kamatz : root2  : root3 alef :  |   : yod+kamatz : root1 bet+cholam  : root2  : root3 alef :  *  : yod+kamatz : root1 bet : root2 vav+cholamVav : root3 alef :  *  : yod+kamatz : root1 bet+chirik : root2  : root3 alef :  *  : yod+kamatz : root1 bet+chirik : root2 yod : root3 alef :  * infrequent : yod+vav+dagesh : root1 bet+kamatz : root2  : root3 alef :  |   : vav+patach+yod+dagesh+kamatz : root1 bet+cholam  : root2  : root3 alef :  *  : vav+patach+yod+dagesh+kamatz : root1 bet : root2 vav+cholamVav : root3 alef :  *  : vav+patach+yod+dagesh+kamatz : root1 bet+tsere : root2  : root3 alef : " ;
 const bo_she  = "  :  : root1 bet+dagesh+kamatz : root2  : root3 alef+kamatz : heh * infrequent : heh+tsere : root1 bet+chirik : root2 yod : root3 alef+kamatz : heh * infrequent : heh+shureq : root1 bet+kamatz : root2  : root3 alef : tav |  infrequent : vav+schwah+heh+tsere : root1 bet+chirik : root2 yod : root3 alef+kamatz : heh |   : tav+dagesh+kamatz : root1 bet : root2 vav+cholamVav : root3 alef :  *  : tav+dagesh+kamatz : root1 bet+cholam  : root2  : root3 alef :  * infrequent : tav+dagesh+kamatz : root1 bet+chirik : root2 yod : root3 alef :  |   : vav+patach+tav+dagesh+kamatz : root1 bet+cholam  : root2  : root3 alef :  *  : vav+patach+tav+dagesh+kamatz : root1 bet : root2 vav+cholamVav : root3 alef : " ;
 const bo_we  = "  :  : root1 bet+dagesh+kamatz : root2  : root3 alef : nun+vav+dagesh | noVerbPerson |   : nun+kamatz : root1 bet : root2 vav+cholamVav : root3 alef :  * infrequent : nun+kamatz : root1 bet+cholam  : root2  : root3 alef :  * infrequent : nun+kamatz : root1 bet+chirik : root2 yod : root3 alef :  |  infrequent : vav+patach+nun+dagesh+kamatz : root1 bet+cholam  : root2  : root3 alef : " ;
 const bo_youMp  = "  :  : root1 bet+dagesh+kamatz : root2  : root3 alef : tav+segol+finalMem * infrequent : heh+chatafPatach : root1 bet+tsere : root2  : root3 alef : tav+segol+finalMem |   : vav+dagesh : root1 bet+kamatz : root2  : root3 alef : tav+segol+finalMem *  : vav+patach+heh+chatafPatach : root1 bet+tsere : root2  : root3 alef : tav+segol+finalMem |   : tav+kamatz : root1 bet+cholam  : root2  : root3 alef : vav+dagesh * infrequent : tav+kamatz : root1 bet+chirik : root2 yod : root3 alef : vav+dagesh |  infrequent : vav+patach+tav+dagesh+kamatz : root1 bet+cholam  : root2  : root3 alef : vav+dagesh" ;
@@ -215,7 +279,7 @@ const bo_theyFp  = "noVerbPart | noVerbPart |  infrequent : tav+dagesh+kamatz : 
 const bo_audio_I  = " blank * blank |  blank * blank |  blank * blank * blank |  blank * blank * blank" ;
 const bo_audio_youMs  = " blank * blank |  blank * blank |  blank * blank * blank | " ;
 const bo_audio_youFs  = " blank |  blank |  blank |  blank" ;
-const bo_audio_he  = " ba * blank * blank |  blank * blank * blank |  blank * blank * blank * blank |  blank * blank * blank" ;
+const bo_audio_he  = " blank * blank * blank |  blank * blank * blank |  blank * blank * blank * blank * blank |  blank * blank * blank" ;
 const bo_audio_she  = " blank * blank * blank |  blank |  blank * blank * blank |  blank * blank" ;
 const bo_audio_we  = " blank |  |  blank * blank * blank |  blank" ;
 const bo_audio_youMp  = " blank * blank |  blank * blank |  blank * blank |  blank" ;
