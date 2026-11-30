@@ -819,6 +819,14 @@ outline: width style colour
   /* background-color:white;*/
    color:black;
 }
+.male-symbol{
+   position:relative;
+   top:2px;
+}	
+.female-symbol{
+   position:relative;
+   top:3px;
+}	
 .male-symbol::after{
    content:"\2642"; 
 }
@@ -1794,6 +1802,8 @@ td.reference-table-infrequent2{
    color:green;
    color:blue;
    background-color:yellow;
+   color:black;
+   background-color: #eff4ff; /* blue, same a consonant marker */
 }
 .verb-reference-table-non-root{
    color:Gainsboro;
@@ -1810,6 +1820,7 @@ td.reference-table-infrequent2{
    color:brown;
    color:Red;
    background-color:yellow;
+   background-color: #eff4ff; /* blue, same a consonant marker */
 }  
 
 .verb-reference-table-no-verb-part{
