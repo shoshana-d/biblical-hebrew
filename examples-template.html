@@ -20,23 +20,16 @@
 </head>
 
 <body>
+<!-- page header with title, top menu, footer, toc (if any) added in JS 
+     top menu inserted here
+-->
+  <div id="js-onload-data" class="hidden">
+     <p>Examples template</p>
+	 <p>examples-template.html</p>
+  </div>
 
 <!-- main body of text -->
 <main>
-<div id="firstdiv">
-  <!-- set lesson title for heading -->
-<p class="hidden">Examples templates</p>
-
-
-<!-- testing section  --> 
-<!--  --> 
-<p>Temporary testing section</p>
- <p>TEST</p>
- <p id="mytest">test</p>
- 
-<!--  END testing section --> 
-
-</div>
 
 <h3 class="lesson-heading-jewish"> extra stuff from Jewish life</h3>
 <h3 class="lesson-heading"><span class="star-of-david"></span> extra stuff from Jewish life </h3>
@@ -893,7 +886,7 @@ var selectionarray = crSelectedArray(selection, thisarray.length);
 	
 })	
 </script>
-<script src="scripts/biblical_hebrew_lessons_start_template.js"></script>
+<script src="scripts/biblical_hebrew_on_load.js"></script>
 
 <script src="scripts/biblical_hebrew_soundclick_hideshow_utilities.js"></script>
 
@@ -901,6 +894,11 @@ var selectionarray = crSelectedArray(selection, thisarray.length);
 <script src="scripts/biblical_hebrew_exercise_table_revised_renamed_lessons_exercise.js"></script>
 <script src="scripts/biblical_hebrew_exercise_table_renamed_lessons_exercise.js"></script>
 -->
+<script src="scripts/biblical_hebrew_global_consts.js"></script>
+<script src="scripts/biblical_hebrew_on_load.js"></script>
+<script src="scripts/biblical_hebrew_utility_funcs_soundclick_hideshow.js"></script>
+
+
 <script src="scripts/biblical_hebrew_modal_popups.js"></script>
 
 <script src="scripts/biblical_hebrew_alefbet_flexbox_list.js"></script>

@@ -9,38 +9,34 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
 
   <link rel="stylesheet" href="styles/biblical_hebrew_main.css">
-  <link href='https://fonts.googleapis.com/css?family=Comic Neue' rel='stylesheet'>
+<!--  <link href='https://fonts.googleapis.com/css?family=Comic Neue' rel='stylesheet'> 
+  now downloaded and included in fonts directory
+-->
   
   
 
 </head>
 
 <body>
+<body>
+<!-- page header with title, top menu, footer, toc (if any) added in JS 
+     top menu inserted here
+-->
+  <div id="js-onload-data" class="hidden">
+     <p>Lesson xx</p>
+	 <p>lessons.html</p>
+  </div>
+
 
 <!-- main body of text -->
-<main>
-<div id="firstdiv">
-  <!-- set lesson title for heading -->
-<p class="hidden">Lesson 5</p>
-
-
-<!-- testing section  --> 
-<!-- 
-<p>Temporary testing section</p>
- <p>TEST</p>
- <p id="mytest">test</p>
--->   
-<!--  END testing section --> 
-
-</div>
+<div class="main-copy">
 
 
 
 <h2  class="lesson-title">How Tanakh verbs work, the root <span class="hebrew30 ">אמר</span> "to say"</h2>
 
-  <h2  class="lesson-title">Sarai said to Abram</h2>
 
-<p>Genesis chapter 16, beginning of verse 2: Sarai said to Abram
+<p>Genesis chapter 16, beginning of verse 2: Sarai said to Abram</p>
  
  <div class="javascript-example-rtl javascript-border"> </div>   
   <div class="hidden">
@@ -281,9 +277,6 @@ Gen 2:4 And the serpent said to the woman</p>
 <h3 class="lesson-heading">Tanakh verbs contain more information than English verbs about who is doing the action,
  so don’t need personal pronouns, these are mostly used for emphasis - this now in previous lesson, but only vayomer,
 could repeat here with vatomer and maybe another example </h3>
-  <div class="lesson-section" >
- 
-
 
  <p class="biblical-reference">Genesis 22:1</p>
  <p>Some time afterward, God put Abraham to the test. <span class="emphasised-word">He said</span> to him "Abraham" 
@@ -315,13 +308,12 @@ could repeat here with vatomer and maybe another example </h3>
      <p class="js-audio">tanakh/gen-21-10a-db</p>	
   </div>
 
-  </div> 
+
 
 
 <h3 class="lesson-heading">How to recognize the verb <span class="hebrew30 ">אמר</span>
-
 </h3>
- <div class="lesson-section">
+
     <table class="lesson-vocab-table">
   <tr>
     <th>At beginning of word</th> 
@@ -369,19 +361,13 @@ could repeat here with vatomer and maybe another example </h3>
    </tr>
 </table>
 
- </div>
  
  
  <h3 class="lesson-heading">Single word Tanakh verb may have 2 or 3 English words in translation </h3>
-  <div class="lesson-section" >
-
-
-</div>
 
 
 
-  <div class="lesson-section" >
- 
+  
  
    <p><span class="biblical-reference">Genesis 22:1</span> 
    Sometime afterward, God put Abraham to the test. <b>He said</b> to him, “Abraham”, <b>and he answered</b>, “Here I am.”. 
@@ -409,8 +395,8 @@ could repeat here with vatomer and maybe another example </h3>
      </div>	
    </div>
 
-<p> 
-  <p><span class="biblical-reference">Genesis 18:9</span> 
+
+  <p><span class="biblical-reference">Genesis 18:9</span></p> 
   <b>They said</b> to him: “Where is your wife Sarah?” <b>And he replied</b>, “There in the tent”   </p>
   <p>KJV And they said unto him, Where <i>is</i> Sarah thy wife? And he said, Behold, in the tent.
   </p>
@@ -474,21 +460,18 @@ Dont' need the subject - examples when "he said", "she said"
 <p>missing verbs = no present tense of to be (is,are am) and no verb to have</p>
 
 
-
-  <hr> 
-
-
+</div> 
+<div class="main-copy-width-85ch">
 
 
 
-  </div>
-</div>
 
 
-<h2  class="lesson-exercise-header" >
-<span class="button-plus" onclick="ShowHideParentNextSibling(this)"></span>
-  Exercise Practise vayomer, vatomer, vaydiber, amar, lemor
+<h2  class="lesson-exercise-header" id="exercise1" onclick="ShowHideNextSibling(event)">
+<span class="button-plus" ></span>
+   Exercise Practise vayomer, vatomer, vaydiber, amar, lemor
 </h2>		
+		
 <div class="hidden  lesson-exercise-container">
  <div class="onload-lessons-exercise-text-before"></div>
   
@@ -538,14 +521,18 @@ Dont' need the subject - examples when "he said", "she said"
 </div></div>
 
 
-</main> 
+
+</div> 
+
+
+<!-- footer inserted here, created in Javascript on load -->
 
 
 <!-- scripts -->
 
-<script src="scripts/biblical_hebrew_lessons_start_template.js"></script>
-
-<script src="scripts/biblical_hebrew_soundclick_hideshow_utilities.js"></script>
+<script src="scripts/biblical_hebrew_global_consts.js"></script>
+<script src="scripts/biblical_hebrew_on_load.js"></script>
+<script src="scripts/biblical_hebrew_utility_funcs_soundclick_hideshow.js"></script>
 
 <script src="scripts/biblical_hebrew_lessons_example.js"></script>
 <script src="scripts/biblical_hebrew_lessons_exercise.js"></script>

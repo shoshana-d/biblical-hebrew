@@ -253,7 +253,18 @@
 
 
  </style>
- 
+ <style>
+    #changing-word {
+      display: inline-block;
+      transition: opacity 0.35s ease;
+    }
+
+    #changing-word.is-hidden {
+      opacity: 0;
+    }
+  </style>
+  
+  
 </head>
 
 <body>
@@ -268,7 +279,6 @@
 
 <!-- main body of text -->
 <main>
-
 
 <h2  class="w3-container w3-card-4"  ><span> </span> Before we start</h2>
   <div>
@@ -778,7 +788,7 @@ Some sections have "more detail". These are not essential, suggest at first leav
 			  <span class="lessons-toc-link-button noun-color" >Lesson 1</span></a>
 		   </div>
            <div class="lessons-toc-col1-flex-container-div2">
-              Words for God
+              Tanakh words for God
            </div>
        </div>
    </td>
@@ -815,8 +825,11 @@ Some sections have "more detail". These are not essential, suggest at first leav
        </div>
    </td>
 
-   <td>         <div class="flex-container-ltr lessons-toc-flex-container-vocab-list noun-color ">
-          </div> <!-- lessons-toc-flex-container-vocab-list-->
+   <td>    <div class="flex-container-ltr lessons-toc-flex-container-vocab-list noun-color ">
+            <div class="flex-container-ltr">
+              <span id="changing-word" class="hebrew25 "></span>
+           </div>
+         </div> <!-- lessons-toc-flex-container-vocab-list-->
   </td>
 </tr>
 
@@ -1048,7 +1061,7 @@ they may have a prefix and/or a suffix.
                <span class="hidden">alefbet_consonant_plus_vowel/vei</span> 			 
             </div>
            <div class="flex-container-ltr">
-             <span class="hebrew25 soundclick">וֵ</span>&ensp; 
+             <span class="hebrew25 soundclick">וֵ</span>
                <span class="hidden">alefbet_consonant_plus_vowel/ve</span> 			 
             </div>
          </div> <!-- lessons-toc-flex-container-vocab-list-->
@@ -1207,7 +1220,7 @@ and there are the vav schwah+yiktol which mean so that
               <span class="hebrew25-wrap soundclick">וַיְהִי אוֹר</span><span class="hidden">words/w000_vayhi_or</span> 
               <br><span>and there was light</span>
 			  <br>
-		   Recognizing verbs starting with -<span class="hebrew25 ">וַי</span> and  -<span class="hebrew25 ">וַתּ</span>
+		   Verbs starting with -<span class="hebrew25">וַי</span> and  -<span class="hebrew25 ">וַתּ</span>
            </div>
       </div>
   </td>
@@ -1336,7 +1349,7 @@ and there are the vav schwah+yiktol which mean so that
 		<div class="flex-container-ltr lessons-toc-flex-container-vocab-list noun-color">
            <div class="flex-container-ltr">
 		     <span class="hebrew25 soundclick">דָּבָר</span><span class="hidden">words/w030_davar</span>&ensp;   
-		     <span class="hebrew25 soundclick">דְּבַר</span><span class="hidden">words/w030_dvar </span>&ensp; 
+		     <span class="hebrew25 soundclick">דְּבַר</span><span class="hidden">words/w030_dvar </span>
              <span class="lessons-toc-noun-divider"></span>		 
 		     <span class="hebrew25 soundclick">דְּבָרִים</span><span class="hidden">words/w030_dvarim </span>&ensp;   
 		     <span class="hebrew25 soundclick">דִּבְרֵי</span><span class="hidden">words/w030_divrei</span>
@@ -2114,9 +2127,30 @@ include reference lists of suffixes on l' b' mi' k' el al et (with) lifnei, lear
 
 <!-- scripts -->
 <!------------->
+<script>
+    const words = ["fast", "simple", "readable", "flexible"];
+    const target = document.getElementById("changing-word");
+    const intervalMs = 3000;
+    const fadeMs = 350;
+    let index = 0;
+	
+	target.textContent = "hello!";
 
+    setInterval(() => {
+      target.classList.add("is-hidden");
+
+      setTimeout(() => {
+        index = (index + 1) % words.length;
+        target.textContent = words[index];
+        target.classList.remove("is-hidden");
+      }, fadeMs);
+    }, intervalMs);
+</script>
+<script src="scripts/biblical_hebrew_global_consts.js"></script>
 <script src="scripts/biblical_hebrew_on_load.js"></script>
-<script src="scripts/biblical_hebrew_global_consts_utility_funcs_soundclick_hideshow.js"></script>
+<script src="scripts/biblical_hebrew_utility_funcs_soundclick_hideshow.js"></script>
+
+
 
 <script src="scripts/biblical_hebrew_lessons_example.js"></script>
 <script src="scripts/biblical_hebrew_lessons_exercise.js"></script>

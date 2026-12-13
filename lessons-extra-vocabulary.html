@@ -72,25 +72,19 @@
 </head>
 
 <body>
+<!-- page header with title, top menu, footer, toc (if any) added in JS 
+     top menu inserted here
+-->
+  <div id="js-onload-data" class="hidden">
+     <p>Extra vocabulary</p>
+	 <p>lessons-extra-vocabulary.html</p>
+  </div>
 
-
-<header> 
-  <h1>Extra vocabulary</h1>
-</header>  
-
-<p class="hidden" id="htmlfilename">lessons-extra-vocabulary.html</p>
-
-<!-- top menu added in JS -->
 
 <!-- main body of text -->
-<main class="main-color">
-<!-- testing section  --> 
-<!-- <p>Temporary testing section</p>
- <p>TEST</p>
- <p id="mytest">test</p> --> 
-<!--  END testing section --> 
-<p>
+<main>
 
+<p>
 explanation of what's on this page
 </p>
 <table class="lessons-toc-table ">
@@ -155,19 +149,15 @@ explanation of what's on this page
 </main> 
 
 
-<footer>
- <p>&#169; 2023 Susan Donath  </p>
-</footer>
-
+<!-- footer inserted here, created in Javascript on load -->
 
 
 <!-- scripts -->
 
-<!--<script>var globalThisAudioSubfolder ="alephbet";</script> -->
+<script src="scripts/biblical_hebrew_global_consts.js"></script>
+<script src="scripts/biblical_hebrew_on_load.js"></script>
+<script src="scripts/biblical_hebrew_utility_funcs_soundclick_hideshow.js"></script>
 
-<script src="scripts/biblical_hebrew_cr_top_menu.js"></script>
-
-<script src="scripts/biblical_hebrew_soundclick_hideshow_utilities.js"></script>
 <script src="scripts/biblical_hebrew_flexbox_list.js"></script>
 
 </body>
