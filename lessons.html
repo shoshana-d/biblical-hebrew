@@ -827,7 +827,7 @@ Some sections have "more detail". These are not essential, suggest at first leav
 
    <td>    <div class="flex-container-ltr lessons-toc-flex-container-vocab-list noun-color ">
             <div class="flex-container-ltr">
-              <span id="changing-word" class="hebrew25 "></span>
+              <span id="changing-word" class="hebrew25 ">מֺשֶׁה</span>
            </div>
          </div> <!-- lessons-toc-flex-container-vocab-list-->
   </td>
@@ -2127,27 +2127,86 @@ include reference lists of suffixes on l' b' mi' k' el al et (with) lifnei, lear
 
 <!-- scripts -->
 <!------------->
+<script src="scripts/biblical_hebrew_global_consts.js"></script>
+<script src="scripts/biblical_hebrew_on_load.js"></script>
+
 <script>
-    const words = ["fast", "simple", "readable", "flexible"];
+    const names = [
+	"alef+kamatz+dalet+kamatz+finalMem",
+"chet+patach+vav+dagesh+kamatz+heh",
+"kuf+patach+yod+chirik+finalNun",
+"heh+segol+bet+segol+lamed",
+"nun+cholam +chet+patach",
+"shin+tsere+finalMem",
+"chet+kamatz+finalMem",
+"yod+kamatz+finalPeh+segol+tav",
+"alef+patach+bet+schwah+resh+kamatz+finalMem",
+"sin+kamatz+resh+patach+yod",
+"lamed+vav+cholam +tet",
+"heh+kamatz+gimel+kamatz+resh",
+"yod+chirik+shin+schwah+mem+kamatz+ayin+tsere+alef+lamed",
+"alef+patach+bet+schwah+resh+kamatz+heh+kamatz+finalMem",
+"sin+kamatz+resh+kamatz+heh",
+"yod+chirik+tsadi+schwah+chet+kamatz+kuf",
+"resh+chirik+bet+schwah+kuf+kamatz+heh",
+"ayin+tsere+sin+kamatz+vav",
+"yod+patach+ayin+chatafPatach+kuf+cholam +bet",
+"resh+kamatz+chet+tsere+lamed",
+"lamed+tsere+alef+kamatz+heh",
+"resh+schwah+alef+vav+dagesh+bet+tsere+finalNun",
+"shin+chirik+mem+schwah+ayin+vav+cholamVav+finalNun",
+"lamed+tsere+vav+chirik+yod",
+"yod+schwah+heh+vav+dagesh+dalet+kamatz+heh",
+"yod+vav+cholamVav+samech+tsere+finalPeh",
+"bet+dagesh+chirik+nun+schwah+yod+kamatz+mem+chirik+yod+finalNun",
+"yod+chirik+sin+schwah+resh+kamatz+alef+tsere+lamed",
+"peh+patach+dagesh+resh+schwah+ayin+cholam +heh",
+"mem+cholamVav+shin+segol+heh",
+"alef+patach+heh+chatafPatach+resh+cholamVav+finalNun",
+"mem+chirik+resh+schwah+yod+kamatz+finalMem",
+"yod+schwah+heh+vav+cholamVav+shin+shureq+ayin+patach",
+"gimel+patach+finalNun+dash+ayin+tsere+dalet+segol+finalNun",
+"bet+dagesh+kamatz+bet+segol+lamed",
+"chaf+dagesh+schwah+nun+kamatz+ayin+patach+finalNun",
+"heh+patach+nun+dagesh+segol+gimel+segol+bet",
+"mem+chirik+tsadi+schwah+resh+patach+yod+chirik+finalMem",
+"samech+schwah+dalet+cholam+finalMem",
+"ayin+chatafPatach+mem+cholam+resh+kamatz+heh",
+"bet+dagesh+tsere+yod+tav+dash+lamed+segol+chet+segol+finalMem",
+"yod+dagesh+patach+resh+schwah+dalet+dagesh+tsere+finalNun",
+"samech+chirik+yod+nun+patach+yod",
+"yod+schwah+resh+tsere+chet+vav+cholam ",
+"lamed+schwah+bet+kamatz+nun+vav+cholam+finalNun",
+"yod+schwah+resh+vav+dagesh+shin+kamatz+lamed+patach+chirik+finalMem",
+"dalet+dagesh+schwah+bet+vav+cholam +resh+kamatz+heh",
+"chet+patach+nun+dagesh+kamatz+heh",
+"shin+schwah+mem+vav+dagesh+alef+tsere+lamed",
+"shin+kamatz+alef+vav+dagesh+lamed",
+"yod+vav+cholam +nun+kamatz+tav+kamatz+finalNun",
+"dalet+dagesh+kamatz+vav+chirik+dalet",
+"gimel+dagesh+kamatz+lamed+schwah+yod+kamatz+tav",
+"nun+kamatz+tav+kamatz+finalNun",
+"alef+patach+bet+schwah+shin+kamatz+lamed+vav+cholam +finalMem",
+"bet+patach+dagesh+tav+dash+shin+segol+bet+segol+ayin",
+"shin+schwah+lamed+cholam +mem+cholam +heh"
+]
     const target = document.getElementById("changing-word");
     const intervalMs = 3000;
     const fadeMs = 350;
     let index = 0;
 	
-	target.textContent = "hello!";
-
     setInterval(() => {
       target.classList.add("is-hidden");
 
       setTimeout(() => {
-        index = (index + 1) % words.length;
-        target.textContent = words[index];
+        index = (index + 1) % names.length;
+        target.textContent = convertHTMLToJavascript(names[index]);
         target.classList.remove("is-hidden");
       }, fadeMs);
     }, intervalMs);
 </script>
-<script src="scripts/biblical_hebrew_global_consts.js"></script>
-<script src="scripts/biblical_hebrew_on_load.js"></script>
+
+
 <script src="scripts/biblical_hebrew_utility_funcs_soundclick_hideshow.js"></script>
 
 
