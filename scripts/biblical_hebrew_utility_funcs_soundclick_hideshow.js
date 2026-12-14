@@ -758,7 +758,8 @@ function removeFirstItem(thisString){
 	
 function getFromHTML( HTMLId, separateParas, trim=false){
 	// return an array of items from an HTML id
-	// items are NOT trimmed by default (need to leave &thinsp; in some Hebrew - but this may not be necessary any more now that vowels are images)
+	// items are NOT trimmed by default (need to leave &thinsp; in some Hebrew - 
+	// but this may not be necessary any more now that vowels are images)
 	//  used in alefbet flexbox, alefbet exercises, drag drop
 	
 	//var i;
