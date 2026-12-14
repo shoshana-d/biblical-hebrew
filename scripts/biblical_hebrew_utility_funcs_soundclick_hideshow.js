@@ -32,6 +32,31 @@ document.addEventListener('DOMContentLoaded', function() {
 	   crExtendedAudio(extendedaudioclickClass[j]);
    }
 })
+
+ // old version of this function previously in biblical_hebrew_reference_tables_utilities
+ // moved here 14/12/2026 becuase
+// because it's used in the code for the changing names in lessons2 of lessons.html 
+ // as well as in the reference tables code
+
+// hebrew hebrewLetterCode is defined in biblical_hebrew_global.js
+function convertHTMLToJavascript(thisHTML){
+ // thisHTML is a single word, ie lettername+lettername etc, no spaces	
+	var i;
+
+	var thisJavascript = "";
+    var theseLetters = thisHTML.trim().split("+");	//strings with char codes
+    for (i = 0; i < theseLetters.length; i++){
+	  var thisLetter = theseLetters[i].trim();
+      if (thisLetter == "-") {
+          var thisCode = dash;
+      } else {
+          var thisCode = hebrewLetterCodes[thisLetter];
+      }		  
+ 	  thisJavascript = thisJavascript + thisCode;
+     }		   
+   return thisJavascript;	
+}	
+
 //---------------------------------------------------------------------
 
 //------- code extended audio --------------------------------------------

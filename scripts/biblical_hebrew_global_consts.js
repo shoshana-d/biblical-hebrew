@@ -14,6 +14,8 @@ const globalImagesFolder = "images";
 const globalDivider1 = "|";
 const globalDivider2 = ":";
 
+const verbDivider = "*";	
+
 	// cantillation mark to indicate stressed syllable
 const rvii = "\u0597";
 const kadma = "\u05A8";
