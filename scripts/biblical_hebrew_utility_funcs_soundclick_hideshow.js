@@ -47,7 +47,7 @@ function convertHTMLToJavascript(thisHTML){
     var theseLetters = thisHTML.trim().split("+");	//strings with char codes
     for (i = 0; i < theseLetters.length; i++){
 	  var thisLetter = theseLetters[i].trim();
-      if (thisLetter == "-") {
+      if (thisLetter == "dash") {
           var thisCode = dash;
       } else {
           var thisCode = hebrewLetterCodes[thisLetter];
