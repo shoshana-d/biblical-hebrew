@@ -1140,21 +1140,26 @@ function highlightPartOfSpeech(divId,partOfSpeech){
    // - if this part of speech is not already highlighted, remove any highlighting of other part of speech
    //    and add highlighting to this part of speech
 
+   var colorClasses = ["noun-color", "verb-color","preposition-color","pronoun-color"];
    if (partOfSpeech == "nouns"){
 	   var jsClass = "js-noun";
 	   var heading = "Nouns";
+	   var colorClass = colorClasses[0];
    } 
    else if (partOfSpeech == "verbs"){
 	   var jsClass = "js-verb";
 	   var heading = "Verbs";
+	   var colorClass = colorClasses[1];
    } 	   
    else if (partOfSpeech == "prepositions"){
 	   var jsClass = "js-preposition";
 	   var heading = "Prepositions";
-   } 	   
+	   var colorClass = colorClasses[2];
+  } 	   
    else if (partOfSpeech == "pronouns"){
 	   var jsClass = "js-pronoun";
 	   var heading = "Pronouns";
+	   var colorClass = colorClasses[3];
    }
 
    // check whether this part of speech is already highlighted
@@ -1187,12 +1192,21 @@ function highlightPartOfSpeech(divId,partOfSpeech){
 	   } 
 	   
    }
-
-   // reset heading   
+console.log("hello from lessons_example.js, heading=",heading);
+console.log("hello from lessons_example.js, colorClasses=",colorClasses);
+   // reset heading 
    var headingPara = thisDiv.getElementsByClassName("js-whichpart")[0];
+   for (i=0; i < colorClasses.length; i++){
+      headingPara.classList.remove(colorClasses[i] );
+   }	  
    headingPara.innerHTML = heading;
-   if (heading == ""){headingPara.classList.remove(emphasisedWordClass );}
-   else    { headingPara.classList.add(emphasisedWordClass );}
+   if (heading == ""){
+	   headingPara.classList.remove(emphasisedWordClass );
+   }
+   else    { 
+       headingPara.classList.add(emphasisedWordClass );
+       headingPara.classList.add(colorClass);
+    }
 
 }
 
