@@ -9,8 +9,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
 
   <link rel="stylesheet" href="styles/biblical_hebrew_main.css">
-  <link href='https://fonts.googleapis.com/css?family=Comic Neue' rel='stylesheet'>
-  
+<!--  <link href='https://fonts.googleapis.com/css?family=Comic Neue' rel='stylesheet'> 
+  now downloaded and included in fonts directory
+-->  
   <style>
   </style>
   
@@ -19,28 +20,23 @@
 
 <body>
 
+<!-- page header with title, top menu, footer, toc (if any) added in JS 
+     top menu inserted here
+-->
+  <div id="js-onload-data" class="hidden">
+     <p>Lesson 8</p>
+	 <p>lessons.html</p>
+  </div>
+
+
 <!-- main body of text -->
-<main>
-<div id="firstdiv">
-  <!-- set lesson title for heading -->
-<p class="hidden">Lesson 8</p>
-
-
-<!-- testing section  --> 
-<!--  
-<p>Temporary testing section</p>
- <p>TEST</p>
- <p id="mytest">test</p>
- --> 
-<!--  END testing section --> 
-
-</div>
+<div class="main-copy">
 
 
 <h2  class="lesson-title">The prefix ha, ha aretz<span class="hebrew30 soundclick"> </span><span class="hidden">words/_xx</span> "the land" </h2>
  <!------------------------------------------------------------------------------------------------> 
   
-<h3 class="lesson-heading">
+<h3 class="lesson-heading" id="toc1">
  Prefixes (at the beginning of a word)&ensp;  
         <div class="flex-container-ltr">
              <span class="hebrew30 ha-prefix ">&ensp;</span>  
@@ -62,19 +58,17 @@
         </div>
 
 </h3>
- <div class="lesson-section">
  
 <p>These are the 6 Hebrew "words" which never occur as separate words but are always attached to the beginning of another word. 
 These "words" occur more than 100,000 times in the Tanakh, so it's really important to learn them.
 </p>
 
 <p></p>
-</div>
 
 
 
 
-<h3 class="lesson-heading">ha</h3>
+<h3 class="lesson-heading" id="toc2">ha</h3>
 ha- frequently corresponds to "the" in the English translation, examples, previous Lesson.
 but sometimes
 <ul>
@@ -87,7 +81,8 @@ but sometimes
   
  <p>No Hebrew word for "a", noun without  prefix or suffix may be translated "a + noun"
 Example with "a man" and "the man", about Joseph
-Gen 37:15 [When he reached Shechem] a man came upon him wandering in the fields. The man asked him "What are you looking for?"
+Gen 37:15 [When he reached Shechem] a man came upon him wandering in the fields. 
+The man asked him "What are you looking for?"
 
 </p> 
 <p>example verse has ha="the", no ha x2 in construct with name, ha="who/that"</p>
@@ -105,8 +100,10 @@ Gen 42:5</p>
      <p class="js-audio">tanakh/gen-42-05-db</p>	
   </div>
 
-<h3 class="lesson-heading">"the"</h3>
-<div class="lesson-section">
+
+
+<h3 class="lesson-heading" id="toc3">"the"</h3>
+
         <div class="flex-container-ltr"><p>"the" </p>
             &emsp;<div>  <span class="hebrew30 soundclick">-הַ</span><span class="hidden">alefbet_consonant_plus_vowel/ha</span></div>
              &emsp; or &emsp;
@@ -147,16 +144,14 @@ Gen 42:5</p>
 		     <span class="hebrew30 soundclick">   הַדָּבָר</span><span class="hidden">words/w030_hadavar</span><p>the word, the matter, the thing</p>  
 		  </div>
 		  </div>
-          </div> <!-- lessons-toc-flex-container-vocab-list-->
-
-
-</div>		  
+ 
+  
 
 
 
 
-<h3 class="lesson-heading">"the" in translation but no ha- in Hebrew</h3>
-<div class="lesson-section">
+<h3 class="lesson-heading" id="toc4">"the" in translation but no ha- in Hebrew</h3>
+
 <p>section text
 </p>
 <ul>
@@ -164,14 +159,16 @@ Gen 42:5</p>
 <li>When construct form with proper noun– the children of Israel, the Israelites , the king of Egypt
 Gen 24:24 the daughter of Bethuel the son of Milcah (Rebekah) covered in separate Lesson </li>
 </ul>
-</div>
+
+
+
 
  <hr>
- <h3  class="lesson-heading">Being a detective with   
+<h3  class="lesson-heading" id="toc5">Being a detective with   
  <span class="hebrew-in-text soundclick"> אֶל </span><span class="hidden">words/w008_el</span>
  </h3>
  
-<div class="lesson-section" >  
+
 <p>For example, the noun or person or place after <span class="hebrew-in-text soundclick"> אֶל </span>
 <span class="hidden">words/w008_el</span>
 </p>
@@ -193,7 +190,7 @@ Gen 24:24 the daughter of Bethuel the son of Milcah (Rebekah) covered in separat
   </div>
 </div>
 
-</div>
+
  
 
 
@@ -306,13 +303,18 @@ For example, the noun or person or place after <span class="hebrew-in-text sound
 
 
 
-</main> 
+</div> 
+
+
+<!-- footer inserted here, created in Javascript on load -->
 
 
 <!-- scripts -->
+
 <script src="scripts/biblical_hebrew_global_consts.js"></script>
 <script src="scripts/biblical_hebrew_on_load.js"></script>
 <script src="scripts/biblical_hebrew_utility_funcs_soundclick_hideshow.js"></script>
+
 <script src="scripts/biblical_hebrew_lessons_example.js"></script>
 <script src="scripts/biblical_hebrew_lessons_exercise.js"></script>
 <script src="scripts/biblical_hebrew_modal_popups.js"></script>
