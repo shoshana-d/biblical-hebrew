@@ -587,8 +587,10 @@ function createLessonsEnglishExercise(thisDiv){
 	   
       // add text for how many words to find
        var para = document.createElement("para");
-       var nanswers = document.createTextNode(" (" + thisAnswerWords.length + " words)");
-	   para.appendChild(nanswers);
+	   var nanswers = thisAnswerWords.length;
+	   if (nanswers == 1){var nanswersText = document.createTextNode(" (" + nanswers + " word)");}
+	   else {var nanswersText = document.createTextNode(" (" + nanswers + " words)");}
+	   para.appendChild(nanswersText);
 	   col1.appendChild(para);
 	   
 	   
