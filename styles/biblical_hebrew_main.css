@@ -235,9 +235,15 @@ a{
 	color:black;
 }
 
-a:link {text-decoration: none;}
+a:link {
+	text-decoration: none;
+	color: inherit;
+}
 
-a:visited {text-decoration: none;}
+a:visited {
+	text-decoration: none;
+	color: inherit;
+}
 
 a:hover {
   outline-width:0;
@@ -698,6 +704,13 @@ outline: width style colour
 	font-weight:500; /* medium, 400=normal*/
 }	
 
+  /* for an inconspicuoua border to delineate text made visible when +button clicked */
+.hidden-text-border{
+   border-style:solid;
+   padding:5px;
+   border-width:1px;
+   border-color:LightGray	
+}
     /*--- only in alefbet pages -----------*/
     /*-------------------------------------*/ 
 
