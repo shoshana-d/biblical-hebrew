@@ -1,11 +1,11 @@
-		 // these functions defined in biblical_hebrew_soundclick_hideshow_utilities.js:
+		 // these functions defined in biblical_hebrew_global_consts_utility_funcs_soundclick_hideshow.js:
 		 //   soundclickEventListener() 
 	     //   crExtendedAudio(element)  
          //   crExtendedAudioElementsSpan(audioFileName)
          //   convertHebrewWordToArray(hebrewWord) 
          //   crSelectedArray(highlightsSpecs,thisHebrewConsonants.length) 
 		 
-		 // many constants also defined in biblical_hebrew_soundclick_hideshow_utilities.js
+		 // many constants also defined in biblical_hebrew_global_consts_utility_funcs_soundclick_hideshow.js
 		 // for example, mspace, bet dash
 
 
@@ -481,12 +481,12 @@ function createLessonsEnglishExercise(thisDiv){
 	   references.push(allReferences[Number(whichExerciseItems[i].trim()) -1]);
 	}
 	var nTestItems = translations.length;
-console.log("hello from createLessonsEnglishExercise, translations:",translations," references:",references, ", ntestitems:",nTestItems);	
+//console.log("hello from createLessonsEnglishExercise, translations:",translations," references:",references, ", ntestitems:",nTestItems);	
 	
 	//var alreadyDoneList = thisDiv.getElementsByClassName("js-already-done")[0].innerHTML.trim();
 	var alreadyDoneList = thisDiv.getElementsByClassName("js-already-done")[0].innerHTML.trim();
 //test("hello from createLessonsEnglishExercise, alreadydonelist=" + alreadyDoneList );
-console.log("hello from createLessonsEnglishExercise, alreadydonelist=", alreadyDoneList );
+//console.log("hello from createLessonsEnglishExercise, alreadydonelist=", alreadyDoneList );
 
 	//if (alreadyDoneList == "none") { var nAlreadyDone = 0;}
 	//else                           { var nAlreadyDone = alreadyDoneList.split(/\s+/).length;}
@@ -555,7 +555,7 @@ console.log("hello from createLessonsEnglishExercise, alreadydonelist=", already
 
  	   
 	   var nWords = thisTranslation.length;
-console.log("hello from createLessonsEnglishExercise, nWords=", nWords );
+//console.log("hello from createLessonsEnglishExercise, nWords=", nWords );
 	   
 	   var para = document.createElement('p');
        para.classList.add("nomargin");

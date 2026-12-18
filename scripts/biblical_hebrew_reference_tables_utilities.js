@@ -1,13 +1,16 @@
 "use strict";
 	
-	//const noVerbPerson = "-"; 
-    const verbDivider = "*";	
 
-  // hebrew letter consts are defined in biblical_hebrew_global_consts_utility_funcs_soundclick_hideshow.js
-  // this file must come AFTER biblical_hebrew_global_consts_utility_funcs_soundclick_hideshow.js
+ 
+  // this file must come AFTER biblical_hebrew_global_consts.js
   // and BEFORE biblical_hebrew_reference_tables.js and biblical_hebrew_reference_tables_verbs.js
-  
-function convertHTMLToJavascript(thisHTML){
+
+ 
+
+ // new version of this function is in biblical_hebrew_reference_tables_utilities.js
+// because it's used in the code for the changing names in lessons2 of lessons.html 
+ // as well as in the reference tables code
+function oldconvertHTMLToJavascript(thisHTML){
  // thisHTML is a single word, ie lettername+lettername etc, no spaces	
 //	var i;
 	var j;
@@ -57,7 +60,7 @@ function convertHTMLToJavascript(thisHTML){
 	 "tav",
 	 "-"
      ];
-   // hebrew letter consts are defined in biblical_hebrew_global_consts_utility_funcs_soundclick_hideshow.js
+   // hebrew letter consts are defined in biblical_hebrew_global_consts.js
    var codeLetters = [
 	 schwah, 
 	 chatafSegol, 
