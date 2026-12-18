@@ -249,6 +249,9 @@
     background-color:Gold;
     background-color:LightSalmon;
   } 
+  .pronoun-color{
+     background-color:yellow;
+  }	 
 
 
 
@@ -289,7 +292,7 @@
 
  <h3 onclick="ShowHideNextSibling(event)" class="clickable" id="id-lessons-grammar"><span class="button-plus"></span> 
    A bit of grammar</h3>
-<section class="hidden lesson-section">
+<section class="hidden hidden-text-border">
   We will be working from the English translation; you need to be able to identiry nouns, pronouns, 
   verbs and prepositions in the English translation;
   <ul class="less-indent">
@@ -315,10 +318,10 @@
   <p>Example</p>
   <div id="grammarexample1"> 
    <p>  
-    <span class="button-exercise" onclick="highlightPartOfSpeech('grammarexample1','nouns')">Show nouns</span>&emsp;&emsp;
-    <span class="button-exercise" onclick="highlightPartOfSpeech('grammarexample1','verbs')">Show verbs</span>&emsp;&emsp;
-    <span class="button-exercise" onclick="highlightPartOfSpeech('grammarexample1','prepositions')">Show prepositions</span>&emsp;&emsp;
-    <span class="button-exercise" onclick="highlightPartOfSpeech('grammarexample1','pronouns')">Show pronouns</span>&emsp;&emsp;
+    <span class="button-exercise noun-color" onclick="highlightPartOfSpeech('grammarexample1','nouns')">Show nouns</span>&emsp;&emsp;
+    <span class="button-exercise verb-color" onclick="highlightPartOfSpeech('grammarexample1','verbs')">Show verbs</span>&emsp;&emsp;
+    <span class="button-exercise preposition-color" onclick="highlightPartOfSpeech('grammarexample1','prepositions')">Show prepositions</span>&emsp;&emsp;
+    <span class="button-exercise pronoun-color" onclick="highlightPartOfSpeech('grammarexample1','pronouns')">Show pronouns</span>&emsp;&emsp;
    </p>
      <p class="js-whichpart" style="text-align:center;"></p>
      <p class="indent-section">
@@ -373,7 +376,8 @@
   <p>Genesis chapter 3, verses 1 to 5,(Translation  by Robert Alter, "The Five Books of Moses", 2004) 
   </p>
    </div>
-   
+
+</section>   
 <div class="hidden" id="grammar-exercise-data">
       <p class="js-lessons-exercise-translation">Then God said to Noah, "Go into the ark, with all your household,
                                           for you alone have I found righteous before Me in this generation.
@@ -431,11 +435,18 @@
                                          fish's belly three days and three nights. </p>		
       <p class="js-lessons-exercise-reference">Jonah 2:1</p>		
 </div>  
+
+ <h3 onclick="ShowHideNextSibling(event)" class="clickable" id="id-lessons-grammar"><span class="button-plus"></span> 
+   Practise finding <span class="noun-color">nouns</span>, 
+   <span class="verb-color">verbs</span>, 
+   <span class="preposition-color">prepositions</span> and 
+   <span class="pronoun-color">pronouns</span> in the English translation</h3>
+<section class="hidden hidden-text-border">
   
- <h2  class="lesson-exercise-header"  onclick="ShowHideNextSibling(event)" id="exercise0" >
+ <h3 class="noun-color"  onclick="ShowHideNextSibling(event)" id="exercise0" >
   <span class="button-plus"></span>
   Practise finding nouns in the English translation
- </h2>	
+ </h3>	
   <div class="hidden  lesson-exercise-container">
    <p>Click on the words which are <b>nouns</b>. Remember that names of God, people and places are also nouns.
    There is a "reward" for identifying all the nouns correctly.</p>	
@@ -467,10 +478,10 @@
 
 
    
- <h2  class="lesson-exercise-header"  onclick="ShowHideNextSibling(event)" id="exercise1" >
+ <h3  class="verb-color"  onclick="ShowHideNextSibling(event)" id="exercise1" >
   <span class="button-plus"></span>
   Practise finding verbs in the English translation
- </h2>	
+ </h3>	
   <div class="hidden  lesson-exercise-container">
    <p>Click on the words which are <b>verbs</b>. Remember that verbs may have more than one word.
    There is a "reward" for identifying all the verbs correctly.</p>	
@@ -499,10 +510,10 @@
   </div>
   
    
- <h2  class="lesson-exercise-header"  onclick="ShowHideNextSibling(event)" id="exercise2" >
+ <h3 class="preposition-color" onclick="ShowHideNextSibling(event)" id="exercise2" >
   <span class="button-plus"></span>
   Practise finding prepositions in the English translation
- </h2>	
+ </h3>	
   <div class="hidden  lesson-exercise-container">
    <p>Click on the words which are <b>prepositions</b> (linking words such as in, from, by, of, to ).
    There is a "reward" for identifying all the prepositions correctly.</p>	
@@ -536,7 +547,7 @@
 
 
  <h3 onclick="ShowHideNextSibling(event)" class="clickable"><span class="button-plus"></span> About translations and resources for self-study</h3>
- <section class="hidden lesson-section">
+ <section class="hidden ">
  discusses different translations - not all translations are equal,
 to help you decide which translation(s) will be most helpful for you
    <p>
@@ -747,7 +758,7 @@ You also want to know how your translation handles the traditional Jewish interp
 
 
  <h3 onclick="ShowHideNextSibling(event)" class="clickable"><span class="button-plus"></span> Getting the most out of the lessons</h3>
- <section class="hidden lesson-section" >
+ <section class="hidden" >
 
  <p>Should do all the exercises. Exercises give the translation and ask you to find specific words from the
 translation in the Hebrew. To get the most out of the material you should listen to all the Hebrew until you
