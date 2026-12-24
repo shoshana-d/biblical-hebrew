@@ -1204,11 +1204,18 @@ outline: width style colour
 	
 }
 
+.custom-bullet {
+  display: flex;
+  align-items: baseline; /* Aligns the bullet cleanly with the first line of text */
+  gap: 0.6em;            /* Controls exact space between bullet and text */
+  margin-left: 1em;      /* Optional left indent */
+}
+
+
 .lesson-heading,
+.lesson-heading-no-symbol,
 .lesson-heading-jewish,
 .lesson-heading-extra{
-	border-bottom:none;
-	border-width:5px;
 	border-bottom:solid;
 	border-top:solid;
 	border-width: 2px;
@@ -1223,12 +1230,18 @@ outline: width style colour
     padding-inline: 1.5rem; /* Optional: Re-adds internal padding so text doesn't touch the screen edge */
 
 }	
-	
+.lesson-heading{
+  display: flex;
+  align-items: baseline; /* Aligns the bullet cleanly with the first line of text */
+  gap: 0.5em;            /* Controls exact space between bullet and text */
+}	
 .lesson-heading::before{
    content:"\25B6";
    content:"\25C9";
    content:"\261E";
    content:"\2605\2003"; /*emspace after*/
+   content:"\2605";
+   flex-shrink: 0;        /* Prevents the bullet from squishing on narrow screens */
 }
 .lesson-heading-jewish::after{
    font-size:25px;	
@@ -1490,7 +1503,7 @@ outline: width style colour
 }
 
 .English-exercise-table td{
-    padding:15px;
+    padding-bottom:5px;
 	display:table-cell;
 	border-bottom:1px solid #ddd;
 }
@@ -1512,7 +1525,7 @@ outline: width style colour
      
 	 /* vocab word in column 1, translation/explanation in column 2
        - table takes whole page width	 
-       - used in  Lesson 1 names of God 
+       - used in  Lesson 1 names of God, lesson 3 
 	 */
 .lesson-vocab-table{
 	   width:100%;
@@ -1534,31 +1547,6 @@ outline: width style colour
 	/*	vertical-align:top; */
 }	
 
-
-   /* equal width columns, vocab word with translation in para underneath 
-    - table is centred on the page, only as wide as necessary
-    - used in Lesson 2 for nouns 
-   */
-.nouns-table {
-	 background-color:white;
-	/* width:100%;*/
-	 margin:0 auto;
-   }	 
-.nouns-table th,td{
-     text-align:center;
-  }	  
-.nouns-table th{
-     font-weight:normal;
-	 padding-top:5px;
-   }	 
-.nouns-table td{
-	 vertical-align:top;
-	 padding-top:5px;
-	 border-top:1px solid black;
-   }
-.nouns-table td > p{
-     margin:2px 20px; /* top/bottom left/right*/
-   }
 
 
   /* reference tables  */
