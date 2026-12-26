@@ -208,13 +208,9 @@
 /* colours             */
 /*---------------------*/
   .prefix-suffix-color{
-     background-color:LavenderBlush;
      background-color:Ivory;
+     background-color:LavenderBlush;
   }	 
-  
-  .lessons-toc-vocab-color{
-      background-color:LemonChiffon;
-   }
 
   .noun-color-verb-color{
      background: linear-gradient(to bottom, HoneyDew 50%, AliceBlue 50%);
@@ -226,10 +222,9 @@
      background: linear-gradient(to bottom, HoneyDew 50%, LightSalmon 50%);
   }
  
-  /* noun-color, verb-color and preposition-color defined in main.css - maybe move to here? */
-
+ 
    /* these were in main.css
-   - only  in lessons pages - only in lessons toc page? if so, can move to there  
+   - but only  in this page, so moved here  
     -----------------------------------------------------------------------------
    */
   .verb-color{
@@ -248,7 +243,31 @@
   .pronoun-color{
      background-color:yellow;
   }	 
-
+  /*-------------------------------------------------*/
+  .highlight-verb,
+  .highlight-noun,
+  .highlight-preposition,
+  .highlight-pronoun{
+	border: solid;
+	border-width: 2px;
+	margin-top:5px;
+	padding:0px 5px 2px 5px; 
+	white-space:nowrap;
+	
+	border-color:Gray;
+  }
+  .highlight-verb{
+	 background-color:HoneyDew;
+  }	 
+  .highlight-noun{
+	 background-color:AliceBlue;
+  }	 
+  .highlight-preposition{
+	 background-color:LightSalmon;
+  }	 
+  .highlight-pronoun{
+	 background-color:Yellow;
+  }	 
 
 
  </style>
@@ -292,13 +311,13 @@
   We will be working from the English translation; you need to be able to identiry nouns, pronouns, 
   verbs and prepositions in the English translation;
   <ul class="less-indent">
-    <li>Nouns Proper nouns, have capital letter in English, names of God, people, places
+    <li><span class="noun-color">Nouns</span> Proper nouns, have capital letter in English, names of God, people, places
 	    eg God, the Eternal, the Lord, Abraham, Sarah, Canaan, Egypt
 		other (common) nouns man, woman, fish, bird, tree, food, truth, holiness
 	</li>
-	<li>pronouns he she it they them her
+	<li><span class="pronoun-color">Pronouns</span> he she it they them her
 	</li>
-	<li>Verbs actions such as talking, seeing, going and the verb to be am is are was
+	<li><span class="verb-color">Verbs</span> actions such as talking, seeing, going and the verb to be am is are was
 	In English, the person performing the action is always specified (noun or pronoun), Abraham said, he said, Sarah saw, she saw
 	it was
 	English verbs indicate when the action happened , past "he saw", present "he sees", future 
@@ -306,7 +325,7 @@
 	Often helper verbs
 	
 	</li>
-    <li>prepositions linking words in, from, by, of, to (but not "all" or "both")
+    <li><span class="preposition-color">Prepositions</span> linking words in, from, by, of, to (but not "all" or "both")
 	
 	 </li>
 
@@ -314,13 +333,13 @@
   <p>Example</p>
   <div id="grammarexample1"> 
    <p>  
-    <span class="button-exercise noun-color" onclick="highlightPartOfSpeech('grammarexample1','nouns')">Show nouns</span>&emsp;&emsp;
-    <span class="button-exercise verb-color" onclick="highlightPartOfSpeech('grammarexample1','verbs')">Show verbs</span>&emsp;&emsp;
-    <span class="button-exercise preposition-color" onclick="highlightPartOfSpeech('grammarexample1','prepositions')">Show prepositions</span>&emsp;&emsp;
-    <span class="button-exercise pronoun-color" onclick="highlightPartOfSpeech('grammarexample1','pronouns')">Show pronouns</span>&emsp;&emsp;
+    <span class="button-exercise noun-color" onclick="highlightPartOfSpeech('grammarexample1','noun')">Show nouns</span>&emsp;&emsp;
+    <span class="button-exercise verb-color" onclick="highlightPartOfSpeech('grammarexample1','verb')">Show verbs</span>&emsp;&emsp;
+    <span class="button-exercise preposition-color" onclick="highlightPartOfSpeech('grammarexample1','preposition')">Show prepositions</span>&emsp;&emsp;
+    <span class="button-exercise pronoun-color" onclick="highlightPartOfSpeech('grammarexample1','pronoun')">Show pronouns</span>&emsp;&emsp;
    </p>
      <p class="js-whichpart" style="text-align:center;"></p>
-     <p class="indent-section">
+     <p style="margin-left:20px; margin-right:20px;">
 	  Now the <span class="js-noun">serpent</span> 
 	  <span class="js-verb">was</span> most cunning <span class="js-preposition">of</span> all 
 	  the <span class="js-noun">beasts</span> <span class="js-preposition">of</span> the 
@@ -371,7 +390,7 @@
     </p>
   <p>Genesis chapter 3, verses 1 to 5,(Translation  by Robert Alter, "The Five Books of Moses", 2004) 
   </p>
-   </div>
+ </div>
 
 </section>   
 <div class="hidden" id="grammar-exercise-data">
@@ -992,7 +1011,7 @@ like/as <span class="hebrew25  ">כּ</span>
        <p class="js-translation-individual">city/town | the city| and a city|and the city|to a city|in a city|from a city|like a city</p>
        <p class="js-audio-individual"> w039_ir|  |  | || ||</p>
        <p class="js-audio-individual-dir"> words </p>
-       <p class="js-highlight"> |1|1 |1 2 |1|1|1|1 </p>	   
+       <p class="js-highlight"> prefix-suffix-color||1|1 |1 2 |1|1|1|1 </p>	   
    </div>
 
  </div>
@@ -1008,7 +1027,7 @@ like/as <span class="hebrew25  ">כּ</span>
        <p class="js-translation-individual">city/town | his city|her city|my city| their city</p>
        <p class="js-audio-individual"> w039_ir|  |  | || ||</p>
        <p class="js-audio-individual-dir"> words </p>
-       <p class="js-highlight"> |4|4 |4 |4 </p>	   
+       <p class="js-highlight"> prefix-suffix-color||4|4 |4 |4 </p>	   
    </div>
 
      <div class="javascript-example-ltr javascript-border"> </div>   
@@ -1018,7 +1037,7 @@ like/as <span class="hebrew25  ">כּ</span>
        <p class="js-translation-individual">to | to him | to her| to me |to you|to them </p>
        <p class="js-audio-individual"> w008_el|  |  | || </p>
        <p class="js-audio-individual-dir"> words </p>
-       <p class="js-highlight"> |3 4|3 4 |3  | 3 4|3 4</p>	   
+       <p class="js-highlight"> prefix-suffix-color||3 4|3 4 |3  | 3 4|3 4</p>	   
    </div>
 </div>
 
@@ -1036,7 +1055,7 @@ like/as <span class="hebrew25  ">כּ</span>
        <p class="js-translation-individual">city/town |from his city</p>
        <p class="js-audio-inspanidual"> w039_ir|   </p>
        <p class="js-audio-inspanidual-dir"> words </p>
-       <p class="js-highlight"> |1 5</p>	   
+       <p class="js-highlight">prefix-suffix-color| |1 5</p>	   
    </span>
     <span class="javascript-example-ltr javascript-border"> </span>   
      <span class="hidden">
@@ -1045,7 +1064,7 @@ like/as <span class="hebrew25  ">כּ</span>
        <p class="js-translation-individual">to| and to him</p>
        <p class="js-audio-inspanidual">  w008_el|  </p>
        <p class="js-audio-inspanidual-dir"> words </p>
-       <p class="js-highlight">  |1 5</p>	   
+       <p class="js-highlight"> prefix-suffix-color| |1 4 5</p>	   
    </span>
    
  </div>
