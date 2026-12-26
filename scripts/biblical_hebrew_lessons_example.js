@@ -429,7 +429,7 @@ function createJavascriptExampleLTRFlexbox(
 		  highlightsSpecs.shift(); // remove first item
 	   }	   
    }
-   
+console.log("hello from lessons-example, highlightedcharclass=",highlightedCharClass);   
    // only if direction = LTR
    // single number, first hebrew word in list to be flagged as infrequent
    //     all subsequent words in list also flagged infrequent
@@ -1130,8 +1130,6 @@ function createJavascriptTanakhExample(thisDiv, border=true, refLeft=false){
 function highlightPartOfSpeech(divId,partOfSpeech){
    var i;
    
-  // var emphasisedWordClass = "emphasised-word";
-   var emphasisedWordClass = "green-outline";
 
    var thisDiv = document.getElementById(divId);
    
@@ -1140,73 +1138,92 @@ function highlightPartOfSpeech(divId,partOfSpeech){
    // - if this part of speech is not already highlighted, remove any highlighting of other part of speech
    //    and add highlighting to this part of speech
 
-   var colorClasses = ["noun-color", "verb-color","preposition-color","pronoun-color"];
-   if (partOfSpeech == "nouns"){
-	   var jsClass = "js-noun";
-	   var heading = "Nouns";
-	   var colorClass = colorClasses[0];
-   } 
-   else if (partOfSpeech == "verbs"){
-	   var jsClass = "js-verb";
-	   var heading = "Verbs";
-	   var colorClass = colorClasses[1];
-   } 	   
-   else if (partOfSpeech == "prepositions"){
-	   var jsClass = "js-preposition";
-	   var heading = "Prepositions";
-	   var colorClass = colorClasses[2];
-  } 	   
-   else if (partOfSpeech == "pronouns"){
-	   var jsClass = "js-pronoun";
-	   var heading = "Pronouns";
-	   var colorClass = colorClasses[3];
-   }
+   //var colorClass = partOfSpeech + "-color";
+   var newHighlightClass = "highlight-" + partOfSpeech;
+//console.log("Hello from lessons_example, newhighlightClass=",newHighlightClass);
+   var newJsClass = "js-" + partOfSpeech;
+   var newHeading = partOfSpeech.charAt(0).toUpperCase() + partOfSpeech.slice(1) + "s";
 
-   // check whether this part of speech is already highlighted
-   var alreadyHighlighted = false;  
-
-   var thisPartSpans = thisDiv.getElementsByClassName(jsClass);
-   var thisPartFirstSpan = thisPartSpans[0];
-   if (thisPartFirstSpan.classList.contains(emphasisedWordClass)){ alreadyHighlighted=true;}
+  // var emphasisedWordClass = "emphasised-word";
+  // var emphasisedWordClass = "green-outline";
+  // var emphasisedWordClass = colorClass;
    
-   if (alreadyHighlighted) {
-	   // remove highlighting for this part of speech
-       for (i=0; i < thisPartSpans.length; i++){
-	      thisPartSpans[i].classList.remove(emphasisedWordClass);
-	   } 
-	   // reset heading
-	   heading = "";
+   // get name of currently highlighted part of speech (if any)
+   var headingPara = thisDiv.getElementsByClassName("js-whichpart")[0];
+   var currentHeading = headingPara.innerHTML.trim();
+//console.log("Hello from lessons_example, currentHeading=",currentHeading);
+   if (currentHeading.length > 0){
+      // there is already a part of speech selected, so remove highlighting
+	  // have to loop backwards cos getElementsByClassName returns live list
+      var currentHighlightClass = "highlight-" +  currentHeading.charAt(0).toLowerCase() + currentHeading.slice(1,-1)	  
+//console.log("Hello from lessons_example, currentHighlightClass=",currentHighlightClass);
+      var currentHighlightSpans = thisDiv.getElementsByClassName(currentHighlightClass);
+//console.log("Hello from lessons_example,ncurrenthighlightspans=",currentHighlightSpans.length);
+      for ( i = currentHighlightSpans.length - 1; i>=0; i--){
+	      currentHighlightSpans[i].classList.remove(currentHighlightClass);
+	  } 
    }
-   else {
+   
+   if (currentHeading == newHeading){
+      // this part of speech is already higlighted
+	  // user has clicked again, so remove highlighting (done above) and reset heading to blank
+      headingPara.innerHTML = "";
+	  
+   } else {
+	 // add highlight to selected part of speech words   
+      var thisPartSpans = thisDiv.getElementsByClassName(newJsClass);
+//console.log("Hello from lessons_example, nthispartspans=",thisPartSpans.length);
+      for (i=0; i < thisPartSpans.length; i++){
+	      thisPartSpans[i].classList.add(newHighlightClass);
+	  } 
+	 // reset heading  
+      headingPara.innerHTML = newHeading;
+	  headingPara.classList.add(newHighlightClass);
+   }	   
+   
+   // check whether this part of speech is already highlighted
+//   var alreadyHighlighted = false;  
+//   var thisPartSpans = thisDiv.getElementsByClassName(jsClass);
+//   var thisPartFirstSpan = thisPartSpans[0];
+ //  if (thisPartFirstSpan.classList.contains(emphasisedWordClass)){ alreadyHighlighted=true;}
+   
+//   if (alreadyHighlighted) {
+	   // remove highlighting for this part of speech
+ //      for (i=0; i < thisPartSpans.length; i++){
+//	      thisPartSpans[i].classList.remove(emphasisedWordClass);
+//	   } 
+	   // reset heading
+//	   heading = "";
+//   }
+//   else {
        // not already highlighted, but another part of speech may be highlighted, so first remove any highlighting
-       var partsAlreadyHighlighted = thisDiv.getElementsByClassName(emphasisedWordClass);
+//       var partsAlreadyHighlighted = thisDiv.getElementsByClassName(emphasisedWordClass);
 	   
           // Loop backwards to safely handle the live collection
-       for (i = partsAlreadyHighlighted.length - 1; i >= 0; i--) {
- 	      partsAlreadyHighlighted[i].classList.remove(emphasisedWordClass);
-       }
+//       for (i = partsAlreadyHighlighted.length - 1; i >= 0; i--) {
+// 	      partsAlreadyHighlighted[i].classList.remove(emphasisedWordClass);
+//       }
  
        // now add highlighting to this part of speech
-       for (i=0; i < thisPartSpans.length; i++){
-	      thisPartSpans[i].classList.add(emphasisedWordClass);
-	   } 
+//       for (i=0; i < thisPartSpans.length; i++){
+//	      thisPartSpans[i].classList.add(emphasisedWordClass);
+//	   } 
 	   
-   }
-console.log("hello from lessons_example.js, heading=",heading);
-console.log("hello from lessons_example.js, colorClasses=",colorClasses);
+//   }
+
    // reset heading 
-   var headingPara = thisDiv.getElementsByClassName("js-whichpart")[0];
-   for (i=0; i < colorClasses.length; i++){
-      headingPara.classList.remove(colorClasses[i] );
-   }	  
-   headingPara.innerHTML = heading;
-   if (heading == ""){
-	   headingPara.classList.remove(emphasisedWordClass );
-   }
-   else    { 
-       headingPara.classList.add(emphasisedWordClass );
-       headingPara.classList.add(colorClass);
-    }
+//   var headingPara = thisDiv.getElementsByClassName("js-whichpart")[0];
+//   for (i=0; i < colorClasses.length; i++){
+//      headingPara.classList.remove(colorClasses[i] );
+//   }	  
+//   headingPara.innerHTML = heading;
+//   if (heading == ""){
+//	   headingPara.classList.remove(emphasisedWordClass );
+//   }
+//   else    { 
+//       headingPara.classList.add(emphasisedWordClass );
+//       headingPara.classList.add(colorClass);
+//    }
 
 }
 
