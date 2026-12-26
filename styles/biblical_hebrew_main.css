@@ -442,7 +442,7 @@ table{
 
 /*-- indented sections --*/
 /*----------------------------------------------*/
-/* only used once in alefbet and once in lessons */
+/* only used once in alefbet and once in lessons (in toc - only instance? now removed) */
 .indent-section{
 	margin-left:20px;
 	margin-right:20px;
@@ -1204,13 +1204,6 @@ outline: width style colour
 	
 }
 
-.custom-bullet {
-  display: flex;
-  align-items: baseline; /* Aligns the bullet cleanly with the first line of text */
-  gap: 0.6em;            /* Controls exact space between bullet and text */
-  margin-left: 1em;      /* Optional left indent */
-}
-
 
 .lesson-heading,
 .lesson-heading-no-symbol,
@@ -1229,12 +1222,11 @@ outline: width style colour
     margin-inline: -1.5rem; /* Pulls the header into the parent's padding area */
     padding-inline: 1.5rem; /* Optional: Re-adds internal padding so text doesn't touch the screen edge */
 
-}	
-.lesson-heading{
-  display: flex;
+  display: flex;  /* places all direct children in separate columns */
   align-items: baseline; /* Aligns the bullet cleanly with the first line of text */
   gap: 0.5em;            /* Controls exact space between bullet and text */
 }	
+
 .lesson-heading::before{
    content:"\25B6";
    content:"\25C9";
