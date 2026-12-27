@@ -330,7 +330,7 @@ table{
 
 /* used with top menu and some h2 headings  */
 /*------------------------------------------*/
-  /* used in top menu (this is always created in biblical_hebrew_cr_top_menu.js) 
+  /* used in top menu (this is always created in biblical_hebrew_on_load.js) 
     - also h2 headings on Lessons page, learn-alefbet, practise-alefbet, reference-tables 
     - incorporated in lesson-heading, so not needed there
   */
@@ -621,6 +621,57 @@ table{
    background-color:LightYellow;
 }  
 
+    /*--- only in lessons pages and lessons toc-----------*/
+    /*----------------------------------------------------*/ 
+
+.prefix-suffix-color{
+     background-color:Ivory;
+     background-color:LavenderBlush;
+}	 
+ 
+.verb-color{
+    background-color:LightGreen;
+    background-color:HoneyDew;
+}	
+.noun-color{
+    background-color:LightBlue;
+    background-color:LightCyan;
+    background-color:AliceBlue;
+}
+.preposition-color{
+    background-color:Gold;
+    background-color:LightSalmon;
+} 
+.pronoun-color{
+     background-color:yellow;
+}	 
+
+.highlight-verb,
+.highlight-noun,
+.highlight-preposition,
+.highlight-pronoun{
+	border: solid;
+	border-width: 2px;
+	margin-top:5px;
+	padding:0px 5px 2px 5px; 
+	white-space:nowrap;
+	
+	border-color:Gray;
+}
+.highlight-verb{
+	 background-color:HoneyDew;
+}	 
+.highlight-noun{
+	 background-color:AliceBlue;
+}	 
+.highlight-preposition{
+	 background-color:LightSalmon;
+}	 
+.highlight-pronoun{
+	 background-color:Yellow;
+}	 
+
+
 
 /*----------------------------------------------------------------*/
 	/* menu at the top of each lesson created in JS, 
@@ -791,6 +842,23 @@ outline: width style colour
   content:"\1F442"; 
 }	
 
+/*------ star of david, possible use in lesson headings---*/
+/*---------------------------------------------------------------------*/
+
+.star-of-david{
+   font-family:'Times New Roman','Times Roman','Times',serif;
+   font-size:30px;
+  /* padding: 5px 5px 3px;*/
+   color:blue;
+  /* background-color:white;*/
+   line-height: 1.1; /* Reduces the invisible "line box" space around the text */
+  margin-top: 0;    /* Removes default top spacing (common on h1-h6 and p tags) */
+  margin-bottom: 0; /* Removes default bottom spacing */
+  padding: 0;       /* Ensures no inner spacing is inflating the area */
+}
+.star-of-david::before{
+   content:"\2721";
+}	
 
 /*------ tick mark (used in syllable exercise in alefbet-exercises)---*/
 /*---------------------------------------------------------------------*/
@@ -1205,10 +1273,7 @@ outline: width style colour
 }
 
 
-.lesson-heading,
-.lesson-heading-no-symbol,
-.lesson-heading-jewish,
-.lesson-heading-extra{
+.lesson-heading{
 	border-bottom:solid;
 	border-top:solid;
 	border-width: 2px;
@@ -1222,53 +1287,13 @@ outline: width style colour
     margin-inline: -1.5rem; /* Pulls the header into the parent's padding area */
     padding-inline: 1.5rem; /* Optional: Re-adds internal padding so text doesn't touch the screen edge */
 
-  display: flex;  /* places all direct children in separate columns */
-  align-items: baseline; /* Aligns the bullet cleanly with the first line of text */
-  gap: 0.5em;            /* Controls exact space between bullet and text */
-}	
-
-.lesson-heading::before{
-   content:"\25B6";
-   content:"\25C9";
-   content:"\261E";
-   content:"\2605\2003"; /*emspace after*/
-   content:"\2605";
-   flex-shrink: 0;        /* Prevents the bullet from squishing on narrow screens */
-}
-.lesson-heading-jewish::after{
-   font-size:25px;	
-   color:Blue;   
-   font-family:'Times New Roman','Times Roman','Times',serif;
-   font-size:30px;
-  /* padding: 5px 5px 3px;*/
-   color:blue;
-  /* background-color:white;*/
-   line-height: 1.1; /* Reduces the invisible "line box" space around the text */
-  margin-top: 0;    /* Removes default top spacing (common on h1-h6 and p tags) */
-  margin-bottom: 0; /* Removes default bottom spacing */
-  vertical-align:-2px;
-   content:"\2721";
-}	
-.lesson-heading-extra::after{
-	  content: "\1F393";
-	  content:"+++";
+   display: flex;  /* places all direct children in separate columns */
+   align-items: baseline; /* Aligns the bullet (if any) cleanly with the first line of text */
+   gap: 0.5em;            /* Controls exact space between columns */
 }	
 
 
-.star-of-david{
-   font-family:'Times New Roman','Times Roman','Times',serif;
-   font-size:30px;
-  /* padding: 5px 5px 3px;*/
-   color:blue;
-  /* background-color:white;*/
-   line-height: 1.1; /* Reduces the invisible "line box" space around the text */
-  margin-top: 0;    /* Removes default top spacing (common on h1-h6 and p tags) */
-  margin-bottom: 0; /* Removes default bottom spacing */
-  padding: 0;       /* Ensures no inner spacing is inflating the area */
-}
-.star-of-david::before{
-   content:"\2721";
-}	
+
     /* only used in lessons */
 .biblical-reference{
    font-style:italic; 
@@ -1387,8 +1412,10 @@ outline: width style colour
   text-align: center;
 }
 
-
-
+   /* use this when it's only a short quote and don't want to take up whole width */
+.tanakh-example-table-right-indent{
+   margin-right:100px;
+}  
   /* 3 columns exercise */
 
  /* specified in HTML */
