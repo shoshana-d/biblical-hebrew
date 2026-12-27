@@ -79,6 +79,14 @@ document.addEventListener('DOMContentLoaded', function() {
 	//   column 3 hebrew
 	//   column 4 audio synbol
 	//  hebrew includes all options in createJavascriptExampleRTLFlexbox
+	
+	// <div class="javascript-example-rtl"> </div>   
+  //<div class="hidden">
+    // <p class="js-hebrew">וַיְהִ֗י אַחַר֙ הַדְּבָרִ֣ים הָאֵ֔לֶּה וְהָ֣אֱלֹהִ֔ים נִסָּ֖ה אֶת־אַבְרָהָ֑ם וַיֹּ֣אמֶר אֵלָ֔יו אַבְרָהָ֖ם וַיֹּ֥אמֶר הִנֵּֽנִי׃</p>	
+    // <p class="js-translation">||||God|put to the test|Abraham|He said|to him|Abraham| and he answered|Here I am</p>	
+	// <p class="js-emphasis">8 11</p>
+  //   <p class="js-audio">tanakh/gen-22-01-db</p>	
+ // </div>
   //var javascriptListClass = document.getElementsByClassName("javascript-example-rtl-table");
    var javascriptListClass = document.getElementsByClassName("javascript-tanakh-example-ref-left");
    for (i = 0; i < javascriptListClass.length; i++) {
@@ -767,31 +775,39 @@ function createJavascriptExampleRTLFlexbox(
    var anyIndividualAudio = false;
    var audios = [];
    if (individualAudioPara.length > 0){
+	 var individualAudioHTML = individualAudioPara[0].innerHTML;
+	 if (individualAudioHTML.trim().length > 0){
 	   anyIndividualAudio = true;
-	   var audios = individualAudioPara[0].innerHTML.split(globalDivider1);
+	   var audios = individualAudioHTML.split(globalDivider1);
 	   for (i=0; i < audios.length; i++) { audios[i] = audios[i].trim();}
 	   if (individualAudioDirPara.length > 0){
 		   var individualAudioDir = individualAudioDirPara[0].innerHTML.trim();
 		   for (i=0; i < audios.length; i++){
 			   if (audios[i].length > 0){  audios[i] = individualAudioDir + "/" + audios[i]; }
 		   }	   
-	   }	   
+	   }
+	 }	   
    }
 
    var anyTranslations = false;
    var translations = [];
    if (translationPara.length > 0){
+	 var translationHTML =   translationPara[0].innerHTML;
+	 if (translationHTML.trim().length > 0){
 	   anyTranslations = true;
-	   var translations = translationPara[0].innerHTML.split(globalDivider1);
+	   var translations = translationHTML.split(globalDivider1);
+     }
    }
     
    var anyEmphasis = false;
    var wordEmphasised = [];
    if (emphasisPara.length > 0){
+	 var wordEmphasisedHTML =   emphasisPara[0].innerHTML;
+	 if (wordEmphasisedHTML.trim().length > 0){
 	   anyEmphasis = true;
 	   // list of hebrew words to be emphasised (numbers separated by spaces)is in 
 	   // a single para, with optional name of class to be used in first position
-	   var emphasisSpecs = emphasisPara[0].innerHTML.trim().split(/\s+/);
+	   var emphasisSpecs = wordEmphasisedHTML.trim().split(/\s+/);
 	   // check whether first item is class name
 	   if (emphasisSpecs[0].length > 2 ){
 //test("hello from createJavascriptExampleRTLLTRFlexbox, emphasisSpecs[0].length=" + emphasisSpecs[0].length + ",nHebrewWords="+nHebrewWords );
@@ -804,21 +820,25 @@ function createJavascriptExampleRTLFlexbox(
        		 if (Number(emphasisSpecs[j] - 1) == i){wordEmphasised[i] = true;}
 		  }
 	   }	   
+	 }
    }
    
    var anyHighlights = false;
    var highlightsSpecs = [];
    if (highlightPara.length > 0){
+	 var highlightHTML =   highlightPara[0].innerHTML;
+	 if (highlightHTML.trim().length > 0){
 	   anyHighlights = true;
 	   // create array
 	   // for each hebrew word, list of consonant number(s) starting from 1 to be highlighted
 	   // - empty if no highlighted consonants for that word
-	   var highlightsSpecs = highlightPara[0].innerHTML.trim().split(globalDivider1);
+	   var highlightsSpecs = highlightHTML.trim().split(globalDivider1);
 	   // check whether first item is class name
 	   if (highlightsSpecs.length >  nHebrewWords){
 	      highlightedCharClass = highlightsSpecs[0].trim(); // extract name of class to use for highlighting 
 		  highlightsSpecs.shift(); // remove first item
 	   }	   
+     }    
    }
    
 
@@ -1021,8 +1041,15 @@ function createExampleDivRTL(
 function createJavascriptTanakhExample(thisDiv, border=true, refLeft=false){
 	var i;
 
-//   <p class="js-translation">Then |Moses and Aaron| went and assembled all the elders of the Israelites. </p>
-//	 <p class="js-biblical-reference">Exodus 4:29</p>
+//<div class="javascript-tanakh-example"> </div>
+//  <div class="hidden">
+//     <p class="js-translation">Then |Moses and Aaron| went and assembled all the elders of the Israelites. </p>
+//	   <p class="js-biblical-reference">Exodus 4:29</p>
+//     <p class="js-hebrew">וַיֵּ֥לֶךְ מֹשֶׁ֖ה|וְאַהֲרֹ֑ן וַיַּ֣אַסְפ֔וּ אֶת־כׇּל־זִקְנֵ֖י בְּנֵ֥י|יִשְׂרָאֵֽל׃ </p>	
+//	   <p class="js-emphasis">2 </p>
+//	   <p class="js-highlight"> | 4|  |  | </p>
+//     <p class="js-audio">tanakh/ex-04-29-db</p>	
+//  </div>
 
 
    var dataDiv = thisDiv.nextElementSibling;
