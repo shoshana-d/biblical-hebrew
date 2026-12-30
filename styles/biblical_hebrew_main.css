@@ -228,7 +228,7 @@ p.nomargin{margin-bottom:0;}
 
 h3.no-margin{margin:0;} 
 h3.nomargin{margin:0;} 
-h3.no-bottom-margin{margin-bottom:0};
+h3.no-bottom-margin{margin-bottom:0}
 
 a{
 	background-color:transparent;
@@ -1287,6 +1287,7 @@ outline: width style colour
     margin-inline: -1.5rem; /* Pulls the header into the parent's padding area */
     padding-inline: 1.5rem; /* Optional: Re-adds internal padding so text doesn't touch the screen edge */
 
+       /* following ensure that if there is a +/- text wraps indented */
    display: flex;  /* places all direct children in separate columns */
    align-items: baseline; /* Aligns the bullet (if any) cleanly with the first line of text */
    gap: 0.5em;            /* Controls exact space between columns */
@@ -1549,6 +1550,9 @@ outline: width style colour
 .lesson-vocab-table{
 	   width:100%;
 }
+.lesson-vocab-table th{
+   font-weight:normal;
+}	
 .lesson-vocab-table tr{
 	    border-bottom:1px solid black;
 	    border-top:1px solid black;
@@ -1557,13 +1561,13 @@ outline: width style colour
 .lesson-vocab-table td:first-child{
  	    padding-top:5px;
         text-align:center;
-	/*	vertical-align:top; */
+		vertical-align:top; 
 		width:25%;
 }	
 .lesson-vocab-table td:nth-child(2){
  	   padding-top:5px;
        text-align:left;
-	/*	vertical-align:top; */
+	   vertical-align:top; 
 }	
 
 
