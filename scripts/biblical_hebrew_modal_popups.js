@@ -1,5 +1,47 @@
 "use strict";
 
+//-- glitter explosion user reward -----------------------------
+//--------------------------------------------------------------
+
+//To make the explosion start higher up on the screen, 
+//decrease the default y coordinate in your explodeGlitter function parameters—for example, 
+//changing window.innerHeight / 2 (50% down) to window.innerHeight * 0.3 (30% down).
+
+function explodeGlitter(x = window.innerWidth / 2, y = window.innerHeight * .3) {
+  const colors = ['#ffd700', '#ffffff', '#ff7eb9', '#7afcff', '#feff9c'];
+  const particleCount = 100; // Slightly fuller burst
+
+  for (let i = 0; i < particleCount; i++) {
+    const speck = document.createElement('div');
+    speck.className = 'glitter-speck';
+    speck.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    speck.style.boxShadow = `0 0 8px ${speck.style.backgroundColor}`;
+    speck.style.left = x + 'px';
+    speck.style.top = y + 'px';
+    document.body.appendChild(speck);
+
+    // Wider spread and gentle downward drift
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 80 + Math.random() * 320;
+    const moveX = Math.cos(angle) * distance;
+    const moveY = Math.sin(angle) * distance + 180;
+
+    const animation = speck.animate([
+      { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+      // Stays bright and full-sized for 70% of the animation
+      { transform: `translate(${moveX * 0.8}px, ${moveY * 0.75}px) scale(0.9)`, opacity: 1, offset: 0.8 },
+      // Fades out only in the final 30%
+      { transform: `translate(${moveX}px, ${moveY}px) scale(0.2)`, opacity: 0 }
+    ], {
+      // Lasts 5.2 to 6.2 seconds instead of ~1 second
+      duration: 5200 + Math.random() * 1000,
+      easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
+    });
+
+    animation.onfinish = () => speck.remove();
+  }
+}
+
 //-- create the modal popup used as reward for finishing an exercise
 //------------------------------------------------------------------
 
@@ -156,7 +198,8 @@ function rewardModal(rewardText="Congratulations!"){
    
    thisSpec.style.display = "block";
    
-   const myTimeout = setTimeout(closeRewardModal,5000);
+  //  const myTimeout = setTimeout(closeRewardModal,5000);
+    const myTimeout = setTimeout(closeRewardModal,4000);
 }
 
 //-- create the modal popup used when checking answer in syllables exercise - not correct? seems OK June 2025

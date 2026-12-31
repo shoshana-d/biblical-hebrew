@@ -1,12 +1,14 @@
-		 // these functions defined in biblical_hebrew_global_consts_utility_funcs_soundclick_hideshow.js:
+		 // these functions defined in biblical_hebrew_utility_funcs_soundclick_hideshow.js:
 		 //   soundclickEventListener() 
 	     //   crExtendedAudio(element)  
          //   crExtendedAudioElementsSpan(audioFileName)
          //   convertHebrewWordToArray(hebrewWord) 
          //   crSelectedArray(highlightsSpecs,thisHebrewConsonants.length) 
 		 
-		 // many constants also defined in biblical_hebrew_global_consts_utility_funcs_soundclick_hideshow.js
-		 // for example, mspace, bet dash
+		 //   rewardModalExerciseTable defined in biblical_hebrew_modal_popups.js
+		 
+		 // many constants defined in biblical_hebrew_global_consts.js
+		 // for example, mspace, bet, dash
 
 
 // 1. Use textContent to drop HTML tags and normalize text entities.
@@ -98,7 +100,8 @@ function lessonsEnglishExerciseAnswerEventListener(ev, tableid, alreadyDoneList,
 
 	   var nWrong = thisTable.getElementsByClassName("lesson-exercise-wrong-answer").length;
        if (nWrong == 0) {
-		   rewardModalExerciseTable(nWrong); 
+		  // rewardModalExerciseTable(nWrong); 
+		   explodeGlitter();
 	   }
 	   
     }	  

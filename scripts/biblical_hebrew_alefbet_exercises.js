@@ -491,6 +491,7 @@ function addStressedSyllableEventListener(element){
 	   
 	   if (cantillationExerciseFinished(this)) {
 	       rewardModal("xx"); 
+		  explodeGlitter();
        }	  
 
    });
@@ -1214,6 +1215,7 @@ function addCheckClickEventListener(element){
 	      this.previousElementSibling.classList.add("hidden");
 		  if (syllablesFinished(this)) {
 	         rewardModal("xx"); 
+		     explodeGlitter();
 	      }
        } else {
 		   syllablesModal(thisCorrectAnswer);

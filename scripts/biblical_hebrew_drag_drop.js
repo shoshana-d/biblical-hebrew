@@ -633,6 +633,7 @@ function checkAnswer(ev) {
 	  
 	       if (finished) {
 	         rewardModal("Well done!"); 
+			 explodeGlitter();
            }	  
         }
     }		
@@ -685,6 +686,7 @@ function checkMatchSoundsAnswer(ev) {
 	  
 	       if (finished) {
 	          rewardModal("Well done!"); 
+			  explodeGlitter();
            }	  
 	    }	
 
@@ -752,6 +754,8 @@ function handleDrop(ev) {
 	  
 	   if (finished) {
 	      rewardModal("Well done!"); 
+		  explodeGlitter();
+
        }	  
     } else {	 
         thisElement.classList.remove("flex-drag-drop-droppable"); 
