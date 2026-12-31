@@ -2217,6 +2217,17 @@ td.reference-table-infrequent2{
 .w3-table td:first-child{padding-left:16px}
 */
 
+/*-- reward glitter explosion --*/
+/*------------------------------------------------------*/
+.glitter-speck {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
 
 /*-- modal popup for reward for finishing an exercise --*/
 /*------------------------------------------------------*/
