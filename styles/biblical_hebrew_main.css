@@ -255,6 +255,16 @@ a:active {
   outline-width:0;
   text-decoration: underline;
 }
+
+a.no-underline-link {
+  text-decoration: none;
+}
+
+/* Show underline on mouse hover AND keyboard tab focus */
+a.no-underline-link:hover,
+a.no-underline-link:focus-visible {
+  text-decoration: underline;
+}
  
 ul.less-indent {
   padding-left: 20px; /* Cuts the default 40px indent in half */
