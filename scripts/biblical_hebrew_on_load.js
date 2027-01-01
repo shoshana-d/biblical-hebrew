@@ -99,6 +99,8 @@ document.addEventListener('DOMContentLoaded', function() {
            a.innerHTML = clone.innerHTML;
 	   
            a.href = "#" + tocElements[i].id; 
+		   
+		   a.classList.add("no-underline-link");
 	  
 	       li.appendChild(a);
            ul.appendChild(li);
