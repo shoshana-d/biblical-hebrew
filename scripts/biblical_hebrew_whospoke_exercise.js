@@ -327,6 +327,7 @@ function checkAnswerWhoSpoke(ev) {
 		  
           if (finished) {
 	         rewardModal("Well done!"); 
+		     explodeGlitter();
           }	
 		  
        }
@@ -371,6 +372,7 @@ function handleDropWhoSpoke(ev) {
 	  
       if (finished) {
 	     rewardModal("Well done!"); 
+	     explodeGlitter();
       }	  
 	  
     }else{

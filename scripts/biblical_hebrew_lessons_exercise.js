@@ -9,6 +9,7 @@
 		 
 		 // many constants defined in biblical_hebrew_global_consts.js
 		 // for example, mspace, bet, dash
+		 // also globalWordMarkerClass
 
 
 // 1. Use textContent to drop HTML tags and normalize text entities.
@@ -52,10 +53,14 @@ document.addEventListener('DOMContentLoaded', function() {
 // -when user clicks on correct answer word it is outlined
 // and if there is a translation it is displayed beneath
 // - checks to see whether user has clicked on all the correct answer words
+// also (1/1/2027) checks whether all answers in this table row completed
 
 
 function lessonsExerciseAnswerEventListener(ev, tableid){
-	var thisElement = ev.target;
+	const thisElement = ev.target;
+	const thisCell = thisElement.parentElement.parentElement.parentElement;
+	const thisRow = thisCell.parentElement;
+	const thisTable = document.getElementById(tableid);
 	
 	// show translation if there is one
 	if (thisElement.nextSibling != null){ 
@@ -63,17 +68,28 @@ function lessonsExerciseAnswerEventListener(ev, tableid){
     }
 	
 	//thisElement.classList.add("lesson-exercise-answer-text-border");
-	thisElement.classList.add("green-outline");
+	thisElement.classList.add(globalWordMarkerClass);
 
     thisElement.classList.remove("js-notchecked");
 	
-	// check whether all correct answers have been identified
-	var thisTable = document.getElementById(tableid);
+	// check whether all correct answers in this row have been identified
+	var rownUnchecked = thisCell.getElementsByClassName("js-notchecked").length;
+	if (rownUnchecked == 0) {
+		thisRow.classList.add("lesson-exercise-row-completed");
+	}	
+	
+	// check whether all correct answers in table have been identified
 	var nUnchecked = thisTable.getElementsByClassName("js-notchecked").length;
 //console.log("hello from lessonsExerciseAnswerEventListener, nUnchecked=", nUnchecked);
    if (nUnchecked == 0) {
 	   var nWrong = thisTable.getElementsByClassName("lesson-exercise-wrong-answer").length;
        rewardModalExerciseTable(nWrong); 
+//console.log("hello from lessons_exercise, nWrong=",nWrong);
+	   if (nWrong < 3){
+//console.log("hello from lessons_exercise, nWrong<3");
+		   explodeGlitter();
+	   }
+	  // explodeGlitter();
     }	  
 }	
 
@@ -82,7 +98,7 @@ function lessonsEnglishExerciseAnswerEventListener(ev, tableid, alreadyDoneList,
 	var thisElement = ev.target;
 	
 	//thisElement.classList.add("lesson-exercise-answer-text-border");
-	thisElement.classList.add("green-outline");
+	thisElement.classList.add(globalWordMarkerClass);
 
     thisElement.classList.remove("js-notchecked");
 	
@@ -100,8 +116,8 @@ function lessonsEnglishExerciseAnswerEventListener(ev, tableid, alreadyDoneList,
 
 	   var nWrong = thisTable.getElementsByClassName("lesson-exercise-wrong-answer").length;
        if (nWrong == 0) {
-		  // rewardModalExerciseTable(nWrong); 
-		   explodeGlitter();
+		   rewardModalExerciseTable(nWrong); 
+	       explodeGlitter();
 	   }
 	   
     }	  
@@ -156,7 +172,7 @@ function createLessonsExerciseTextBefore(thisDiv){
   
   var span = document.createElement('span');
  // span.classList.add("lesson-exercise-question-text-border");
-  span.classList.add("green-outline");
+  span.classList.add(globalWordMarkerClass);
   span.appendChild(document.createTextNode("word"));
   listItem.appendChild(span);
   
@@ -181,7 +197,7 @@ function createLessonsExerciseTextBefore(thisDiv){
   
   var span = document.createElement('span');
  // span.classList.add("lesson-exercise-question-text-border");
-  span.classList.add("green-outline");
+  span.classList.add(globalWordMarkerClass);
   span.appendChild(document.createTextNode("word"));
   listItem.appendChild(span);
 
@@ -195,7 +211,7 @@ function createLessonsExerciseTextBefore(thisDiv){
   para.appendChild(document.createTextNode('There is a "reward" for identifying all the '));
   var span = document.createElement('span');
  // span.classList.add("lesson-exercise-question-text-border");
-  span.classList.add("green-outline");
+  span.classList.add(globalWordMarkerClass);
   span.appendChild(document.createTextNode("words."));
   para.appendChild(span);
   instructionsDiv.appendChild(para);
@@ -280,7 +296,7 @@ function createLessonsExercise(thisDiv){
 			// these are the questions
 		  if (i % 2 == 1) {
 			//  span0.classList.add("lesson-exercise-question-text-border");
-			  span0.classList.add("green-outline");
+			  span0.classList.add(globalWordMarkerClass);
 		  }
 	      span0.appendChild(text0);
 	      para.appendChild(span0);

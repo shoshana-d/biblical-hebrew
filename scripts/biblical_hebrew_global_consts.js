@@ -16,6 +16,10 @@ const globalDivider2 = ":";
 
 const verbDivider = "*";	
 
+// used in lessons exercises to mark English word to be found
+//  and Tanakh word when found
+const globalWordMarkerClass = "green-outline";
+
 	// cantillation mark to indicate stressed syllable
 const rvii = "\u0597";
 const kadma = "\u05A8";

@@ -162,7 +162,7 @@ function rewardModalExerciseTable(nWrong){
    
     thisSpec.style.display = "block";
    
-   //const myTimeout = setTimeout(closeRewardModal,5000);
+    if (nWrong <3) {const myTimeout = setTimeout(closeRewardModal,4000);}
 	
   
 }
