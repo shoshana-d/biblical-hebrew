@@ -237,6 +237,7 @@ a{
 
 a:link {
 	text-decoration: none;
+	text-decoration: underline;
 	color: inherit;
 }
 
@@ -710,7 +711,10 @@ table{
 padding, margin: top right bottom left
 outline: width style colour
 */
-
+.keep-together{
+	white-space:nowrap;
+}
+	
 .dotted-border{
 	border:dotted;
 	border-width: 2px;
@@ -741,6 +745,7 @@ outline: width style colour
 
   /* used in javascript lesson exercises and examples 
      (outline, not border, to ensure that all of hebrew letter and vowels included)
+	 defined as const in global_constants.js
   */
 .green-outline{
 	outline: 2px solid green;
@@ -1458,16 +1463,19 @@ outline: width style colour
  
 .lesson-exercise-background{
    background-color:HoneyDew; 	
+   background-color:White; 	
 }	
 .lesson-exercise-table{
 	width:100%;
 }
+.lesson-exercise-table tr{
+	border-bottom:2px solid #ddd;
+	border-top:2px solid #ddd;
+}
 .lesson-exercise-table td{
 	display:table-cell;
 	vertical-align:top;
-	border-bottom:2px solid #ddd;
     padding:8px;
-	
 }
 .lesson-exercise-table td:first-child{
  /*  padding-left:16px;*/
@@ -1482,7 +1490,9 @@ outline: width style colour
    text-align: center;
 }
 
-
+.lesson-exercise-row-completed{
+   background-color:HoneyDew; 	
+}	
 
 /* correct answer uses green-outline */
 
